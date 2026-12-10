@@ -1,0 +1,183 @@
+<section id="exchange-lab" class="panel source" aria-labelledby="exchange-lab-title">
+  <h2 id="exchange-lab-title">9번·22번 절단과 교환</h2>
+  <p class="source-note">교육용 모식도에서 절단 위치와 교환 과정을 조절할 수 있어요.</p>
+  <div class="tools">
+    <button class="tool" id="exchange-play" type="button">자동 재생</button>
+    <button class="tool" id="exchange-reset" type="button">초기화</button>
+    <div class="numbers" role="group" aria-label="전좌 단계">
+      <button class="choice" data-stage="0" type="button">전좌 전</button>
+      <button class="choice" data-stage="1" type="button">절단</button>
+      <button class="choice" data-stage="2" type="button">교환 후</button>
+    </div>
+  </div>
+  <div class="exchange-controls">
+    <label>9번 절단 위치 <input id="cut-9" type="range" min="64" max="92" value="84"> <output id="cut-value-9" for="cut-9"></output></label>
+    <label>22번 절단 위치 <input id="cut-22" type="range" min="40" max="80" value="52"> <output id="cut-value-22" for="cut-22"></output></label>
+  </div>
+  <div class="exchange-scene" aria-hidden="true">
+    <div class="exchange-body" id="body-9"></div><div class="exchange-body" id="body-22"></div>
+    <div class="exchange-seam" id="seam-9"></div><div class="exchange-seam" id="seam-22"></div>
+    <div class="exchange-trail" id="trail-9"></div><div class="exchange-trail" id="trail-22"></div>
+    <div class="exchange-piece" id="piece-9"></div><div class="exchange-piece" id="piece-22"></div>
+    <div class="exchange-label" id="chromosome-label-9"></div><div class="exchange-label" id="chromosome-label-22"></div>
+  </div>
+  <p id="exchange-explanation" role="status"></p>
+  <p class="source-note">파랑은 9번 유래, 주황은 22번 유래 구간입니다. <a href="https://medlineplus.gov/genetics/gene/bcr/">전좌 설명 출처</a></p>
+</section>
+<style>
+  #exchange-lab { margin-top: 16px }
+  #exchange-lab .tools { padding-inline: 0; border-top: 0 }
+  .exchange-controls { display:flex; flex-wrap:wrap; gap:10px 24px; margin-block:4px 12px }
+  .exchange-controls label { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+  .exchange-controls input { accent-color:var(--accent); width:min(31vw,140px) }
+  .exchange-controls output { min-width:3.2ch; font-variant-numeric:tabular-nums }
+  .exchange-scene { position:relative; height:315px; max-width:720px; background:radial-gradient(ellipse at 50% 60%,#1a2d56,#080e26 72%); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+  .exchange-body,.exchange-piece,.exchange-trail { position:absolute; width:clamp(24px,7%,44px); transform:translateX(-50%); transform-origin:50% 0; background:linear-gradient(90deg,#070d284d,transparent 30%,#ffffff36 56%,#090f2c36),repeating-linear-gradient(180deg,transparent 0 12px,#080e2640 13px 17px),var(--origin) }
+  .exchange-body { border-radius:22px 22px 0 0 }
+  .exchange-piece { border-radius:0 0 22px 22px }
+  #body-9,#piece-9,#trail-9 { --origin:#74abff }
+  #body-22,#piece-22,#trail-22 { --origin:#ffae72 }
+  .exchange-trail { filter:blur(8px); pointer-events:none; border-radius:12px }
+  .exchange-seam { position:absolute; width:clamp(36px,11%,68px); height:3px; transform:translate(-50%,-50%); z-index:1; color:#fff6c9; background:currentColor; box-shadow:0 0 10px 3px currentColor; pointer-events:none }
+  .exchange-label { position:absolute; bottom:11px; transform:translateX(-50%); white-space:nowrap; font-weight:700 }
+  #exchange-explanation { margin-top:10px }
+</style>
+<script>
+{
+  const element = id => document.getElementById(id);
+  const panel = element('exchange-lab');
+  const stages = [...panel.querySelectorAll('[data-stage]')];
+  const chromosomes = [
+    {number: '9', x: 30, length: 185},
+    {number: '22', x: 70, length: 120},
+  ];
+  const explanations = [
+    '전좌 전 · 9번과 22번의 절단 위치를 조절할 수 있어요.',
+    '절단 · 각 염색체의 아래쪽 구간이 떨어집니다.',
+    '교환 후 · 두 끝부분이 상대 염색체에 붙어 der(9)와 der(22)를 이룹니다.',
+  ];
+  const play = element('exchange-play');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stops = [0, 0.43, 1];
+  const duration = 3600;
+  let progress = 0;
+  let frame = null;
+  let resume = false;
+  let announcedStage = -1;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => value * value * (3 - 2 * value);
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  function render(nextProgress) {
+    progress = nextProgress;
+    const stage = progress >= 1 ? 2 : progress >= stops[1] ? 1 : 0;
+    const cut = ease(clamp((progress - 0.14) / 0.29));
+    const travel = ease(clamp((progress - 0.49) / 0.42));
+    const settle = ease(clamp((progress - 0.91) / 0.09));
+    const arc = Math.sin(Math.PI * travel);
+    const flash = clamp(1 - Math.abs(progress - 0.16) / 0.08);
+    const join = progress >= 0.91 ? Math.sin(Math.PI * settle) : 0;
+    const lengths = chromosomes.map(({number, length}) => {
+      const value = Number(element('cut-' + number).value);
+      element('cut-value-' + number).textContent = value + '%';
+      return Math.round(length * value / 100);
+    });
+    chromosomes.forEach(({number, x, length}, index) => {
+      const destination = chromosomes[1 - index];
+      const baseY = 20 + lengths[index];
+      const endY = 20 + lengths[1 - index];
+      const direction = index === 0 ? -1 : 1;
+      const offset = 27 * cut * (1 - settle);
+      const angle = direction * (14 * cut * (1 - travel) + 25 * arc) * (1 - settle);
+      const positionX = mix(x, destination.x, travel);
+      const positionY = mix(baseY, endY, travel) + offset + direction * 68 * arc;
+      Object.assign(element('body-' + number).style, {left: x + '%', top: '20px', height: lengths[index] + 'px'});
+      const piece = element('piece-' + number);
+      Object.assign(piece.style, {
+        left: positionX + '%',
+        top: positionY + 'px',
+        height: length - lengths[index] + 'px',
+        transform: `translateX(-50%) rotate(${angle}deg)`,
+        zIndex: index ? 2 : 3,
+      });
+      Object.assign(element('trail-' + number).style, {
+        left: mix(x, destination.x, Math.max(0, travel - 0.10)) + '%',
+        top: positionY + 'px',
+        height: piece.style.height,
+        opacity: 0.64 * arc,
+        transform: piece.style.transform,
+      });
+      Object.assign(element('seam-' + number).style, {
+        left: x + '%', top: baseY + 'px',
+        opacity: Math.max(progress === 0 ? 0.48 : 0, flash, join),
+      });
+      const label = element('chromosome-label-' + number);
+      label.style.left = x + '%';
+      label.textContent = stage === 2 ? 'der(' + number + ')' : number + '번';
+    });
+    const message = progress >= 0.49 && progress < 1 ? 3 : stage;
+    if (message !== announcedStage) {
+      stages.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.stage) === stage)));
+      element('exchange-explanation').textContent = explanations[message] ?? '교환 중 · 파란 조각과 주황 조각이 이동합니다.';
+      announcedStage = message;
+    }
+  }
+
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = resume ? '계속 재생' : '자동 재생';
+  }
+
+  function animateTo(destination) {
+    stop();
+    const from = progress;
+    if (reducedMotion || from === destination) {
+      render(destination);
+      return;
+    }
+    const total = duration * Math.abs(destination - from);
+    let start = null;
+    play.textContent = '일시 정지';
+    function tick(time) {
+      if (start === null) start = time;
+      const fraction = clamp((time - start) / total);
+      render(mix(from, destination, fraction));
+      if (fraction === 1) stop();
+      else frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  play.addEventListener('click', () => {
+    if (frame !== null) {
+      resume = true;
+      stop();
+      return;
+    }
+    if (!resume && progress === 1) render(0);
+    resume = false;
+    animateTo(1);
+  });
+  stages.forEach(button => button.addEventListener('click', () => {
+    resume = false;
+    animateTo(stops[Number(button.dataset.stage)]);
+  }));
+  chromosomes.forEach(({number}) => element('cut-' + number).addEventListener('input', () => {
+    resume = false;
+    stop();
+    const nearest = stops.reduce((a, b) => Math.abs(b - progress) < Math.abs(a - progress) ? b : a);
+    render(nearest);
+  }));
+  element('exchange-reset').addEventListener('click', () => {
+    resume = false;
+    stop();
+    chromosomes.forEach(({number}) => {
+      const slider = element('cut-' + number);
+      slider.value = slider.defaultValue;
+    });
+    render(0);
+  });
+  render(0);
+}
+</script>

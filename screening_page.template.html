@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <title>SCOPE · 염색체 분석</title>
+  <style>
+    :root{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#dce3ec;--accent:#245bc4;font-family:"Malgun Gothic",system-ui,sans-serif}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
+    button,input,select{font:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #608bea;outline-offset:3px}
+    a{color:var(--accent)}header{background:white;border-bottom:1px solid var(--line)}.header-inner{max-width:1040px;margin:auto;padding:17px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:21px;font-weight:800;letter-spacing:.08em}.brand small{font-size:12px;letter-spacing:0;font-weight:400;color:var(--muted);margin-left:14px}.example-link{font-size:13px;text-decoration:none}
+    main{max-width:1040px;margin:34px auto;padding:0 28px}h1{font-size:28px;letter-spacing:-.04em;margin:0 0 6px}h2{font-size:19px;margin:0 0 18px}p{margin:0 0 12px}.intro{color:var(--muted);margin-bottom:24px}.panel{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .workspace-nav{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:24px}.workspace-nav button{border:0;border-bottom:3px solid transparent;padding:12px 4px;background:transparent;color:var(--muted);font-weight:700}.workspace-nav button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+    .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.tools label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}.tool{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 14px;font-size:13px}.tool:hover:not(:disabled){background:#edf3ff;border-color:#a6bbdf}.primary,#screening-form>button,#uploaded-model-build{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}.primary:hover:not(:disabled),#screening-form>button:hover:not(:disabled),#uploaded-model-build:hover:not(:disabled){background:#19499e}
+    input[type="file"]{max-width:100%;padding:10px;background:#f7f9fc;border:1px dashed #b8c6da;border-radius:8px;color:var(--ink)}select{border:1px solid var(--line);border-radius:6px;background:white;padding:6px;color:var(--ink)}input[type="range"]{accent-color:var(--accent);max-width:140px}details{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}summary{color:#475569;font-size:13px}details p{margin-top:10px}.source-note{font-size:12px;color:var(--muted)}
+    #screening-form{align-items:flex-start;flex-direction:column}#screening-form>label{display:flex;flex-direction:column;align-items:flex-start;gap:8px}#screening-form details{width:100%;margin:0;padding:0;border:0}#screening-form details label{display:flex;gap:10px;align-items:center;margin-top:10px}
+    #screening-status{font-size:18px;font-weight:700;margin:22px 0 14px!important}#screening-preview{width:auto;max-width:100%!important;max-height:58vh;object-fit:contain;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;display:block}#screening-back{margin-top:14px}#screening-candidate-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none}#screening-candidate-list li{display:flex;gap:9px;align-items:center}#screening-candidate-list .tool{width:100%;text-align:left}
+    .next-action{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.next-action p{margin:0;color:var(--muted);font-size:13px}#uploaded-model-status{margin-top:14px;color:var(--muted);font-size:13px}#exchange-lab>.tools{margin:16px 0}#uploaded-model-canvas{height:380px!important}#model-advanced .tools{padding:14px 0}
+    footer{color:var(--muted);font-size:12px;margin:20px 0}.model-helper{margin:10px 0;color:var(--muted);font-size:12px}
+    @media(max-width:640px){.header-inner{padding:14px 18px}.brand small{display:none}main{margin-top:22px;padding:0 16px}.panel{padding:19px}h1{font-size:24px}#screening-candidate-list{grid-template-columns:1fr}.next-action{align-items:flex-start;flex-direction:column}#uploaded-model-canvas{height:300px!important}.tools{gap:10px}}
+    @@FOCUS_STYLE@@
+    @@THEME_STYLE@@
+  </style>
+</head>
+<body>
+  <header><div class="header-inner"><span class="brand">SCOPE <small>9·22번 염색체 전좌 분석</small></span><nav style="display:flex;gap:18px;flex-wrap:wrap" aria-label="보조 화면"><a class="example-link" href="/annotate">윤곽 정답 만들기</a><a class="example-link" href="/example">참고 사례 보기 ↗</a></nav></div></header>
+  <main>
+    <p class="hero-eyebrow">CHROMOSOME · AI · 3D</p>
+    <div class="heading-line"><h1>사진 한 장으로<br>9번·22번 염색체를 살펴봅니다</h1><span class="dimension-tag">AI 모델 v6 연결됨</span></div>
+    <p class="intro">핵형도나 중기세포 사진을 올리면 AI가 9번·22번을 찾아 t(9;22) 전좌 의심 여부를 알려 주고, 사진 속 염색체를 3D로 돌려 볼 수 있습니다. 연구·교육용이며 진단이 아닙니다.</p>
+    <nav class="workspace-nav" aria-label="작업 단계">
+      <button id="scope-analysis-tab" type="button" aria-pressed="true" aria-controls="scope-analysis">1. 사진 분석</button>
+      <button id="scope-model-tab" type="button" aria-pressed="false" aria-controls="scope-model" disabled>2. 3D 실습</button>
+    </nav>
+    <div id="scope-analysis">
+      @@UPLOAD_PANEL@@
+      <div id="scope-next" class="next-action" hidden><div><strong>사진의 형태를 입체로 살펴보기</strong><p>AI가 찾은 9번·22번을 사진 기반 3D로 돌려 보세요.</p></div><button id="scope-open-model" class="tool primary" type="button">3D 실습으로 →</button></div>
+    </div>
+    <div id="scope-model" hidden>
+      @@MODEL_PANEL@@
+      <button id="scope-return-analysis" class="tool" type="button" style="margin-top:16px">← 사진 분석으로</button>
+    </div>
+    <footer>연구·실습용 시제품입니다. 분석 결과는 질환이나 전좌의 확정 진단이 아닙니다.</footer>
+  </main>
+  <script>
+  (()=>{
+    const get=id=>document.getElementById('scope-'+id);
+    function show(model){get('analysis').hidden=model;get('model').hidden=!model;get('analysis-tab').setAttribute('aria-pressed',String(!model));get('model-tab').setAttribute('aria-pressed',String(model));window.dispatchEvent(new Event('resize'));}
+    get('analysis-tab').onclick=()=>show(false);
+    get('model-tab').onclick=()=>{if(!get('model-tab').disabled)show(true);};
+    get('open-model').onclick=()=>{show(true);document.getElementById('uploaded-model-build').focus();};
+    get('return-analysis').onclick=()=>{show(false);get('analysis-tab').focus();};
+    window.scopeUI={setModelReady(ready){get('model-tab').disabled=!ready;get('next').hidden=!ready;if(!ready)show(false);}};
+  })();
+  </script>
+</body>
+</html>

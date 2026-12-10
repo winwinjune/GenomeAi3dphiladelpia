@@ -1,0 +1,261 @@
+<section class="panel source" style="margin-bottom:15px" aria-labelledby="upload-title">
+  <h2 id="upload-title">사진 선택</h2>
+  <form id="screening-form" class="tools" style="padding-inline:0">
+    <label>사진 <input id="screening-photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <details><summary>사진 배치 설정</summary><label>사진 배치
+      <select id="screening-layout">
+        <option value="metaphase">염색체가 흩어진 중기세포 사진</option>
+        <option value="wellcome">Wellcome과 같은 배열의 핵형도</option>
+      </select>
+    </label></details>
+    <button class="tool" type="submit">AI 분석 시작</button>
+  </form>
+  <button id="screening-back" class="tool" type="button" hidden>← 사진 선택으로</button>
+  <p id="screening-status" role="status" style="margin-block:8px"></p>
+  <p id="screening-metrics" class="source-note" hidden></p>
+  <p id="screening-confidence" class="source-note" hidden>전좌 판단 신뢰도: 미검증 · 확률(%)을 제공하지 않습니다.</p>
+  <canvas id="screening-preview" hidden aria-label="검출 상자를 표시한 분석 사진"
+          style="max-width:700px;height:auto;cursor:default;touch-action:auto"></canvas>
+  <details id="screening-candidates" hidden>
+    <summary>22번 추가 후보 보기</summary>
+    <p id="screening-selection" role="status">22번 후보 두 개를 선택하세요.</p>
+    <ol id="screening-candidate-list"></ol>
+    <button id="screening-recalculate" class="tool" type="button" disabled>선택한 22번 두 개로 재분석</button>
+  </details>
+  <details id="screening-method"><summary>분석 점수와 실험 한계</summary>
+    <p class="source-note">정답 상자를 사용한 탐색 평가에서 출처별로 제외한 양성 6장 중 0장, 정상 테스트 37장 중 6장이 의심 기준을 넘었습니다. 점수는 확률이 아니며 전좌 판별 성능은 아직 확보하지 못했습니다.</p>
+  </details>
+</section>
+<script>
+{
+  const form = document.getElementById('screening-form');
+  const status = document.getElementById('screening-status');
+  const preview = document.getElementById('screening-preview');
+  const candidatePanel = document.getElementById('screening-candidates');
+  const candidateList = document.getElementById('screening-candidate-list');
+  const submit = form.querySelector('button');
+  const recalculate = document.getElementById('screening-recalculate');
+  const selectionStatus = document.getElementById('screening-selection');
+  const fileInput = document.getElementById('screening-photo');
+  const layoutInput = document.getElementById('screening-layout');
+  const back = document.getElementById('screening-back');
+  const metrics = document.getElementById('screening-metrics');
+  const confidence = document.getElementById('screening-confidence');
+  function updateMetrics(result) {
+    metrics.hidden = false;
+    confidence.hidden = false;
+    confidence.textContent = result.status === 'review' ?
+      '전좌 판단 신뢰도: 산정 불가 · 검토가 필요한 입력입니다.' :
+      '전좌 판단 신뢰도: 미검증 · 모델 점수는 확률(%)이 아닙니다.';
+    metrics.textContent = Number.isFinite(result.score) ?
+      '비교 점수 ' + result.score.toFixed(3) + ' · 기준 ' + result.threshold.toFixed(3) :
+      '측정 가능한 두 쌍을 확인하면 점수가 표시됩니다.';
+  }
+  let returnToCandidates = null;
+  back.addEventListener('click', () => {
+    if (back.disabled) return;
+    if (returnToCandidates) {
+      returnToCandidates();
+      returnToCandidates = null;
+      back.textContent = '← 사진 선택으로';
+    } else {
+      invalidateSelection();
+      fileInput.focus();
+    }
+  });
+  function describe(result) {
+    const reasons = {
+      pair_count: '9번·22번이 각각 두 개씩 필요합니다.',
+      chr22_low_score: '두 번째 22번 검출 점수가 낮습니다.',
+      overlapping_boxes: '검출 상자가 크게 겹칩니다.',
+    };
+    return result.status === 'review' ?
+      '검토 필요 · ' + (reasons[result.reason] ?? '염색체 길이 또는 밴드를 측정하지 못했습니다.') :
+      (result.status === 'suspect' ? '전좌 의심' : '의심 기준 미충족');
+  }
+  function invalidateSelection() {
+    window.uploadedExchange?.setSource(null, null);
+    returnToCandidates = null;
+    back.hidden = true;
+    back.textContent = '← 사진 선택으로';
+    candidatePanel.hidden = true;
+    candidateList.replaceChildren();
+    recalculate.disabled = true;
+    recalculate.onclick = null;
+    preview.hidden = true;
+    status.textContent = '사진 분석을 실행하세요.';
+    metrics.textContent = '아직 분석한 사진이 없습니다.';
+    metrics.hidden = true;
+    confidence.hidden = true;
+  }
+  fileInput.addEventListener('change', invalidateSelection);
+  layoutInput.addEventListener('change', invalidateSelection);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const file = document.getElementById('screening-photo').files[0];
+    if (!file) return;
+    const layout = document.getElementById('screening-layout').value;
+    window.uploadedExchange?.setSource(null, null);
+    returnToCandidates = null;
+    back.hidden = false;
+    back.disabled = true;
+    back.textContent = '← 사진 선택으로';
+    submit.disabled = true;
+    fileInput.disabled = true;
+    layoutInput.disabled = true;
+    recalculate.disabled = true;
+    recalculate.onclick = null;
+    preview.hidden = true;
+    candidatePanel.hidden = true;
+    candidatePanel.open = false;
+    candidateList.replaceChildren();
+    status.textContent = '사진 분석 중…';
+    metrics.hidden = true;
+    confidence.hidden = true;
+    metrics.textContent = '분석 중입니다.';
+    try {
+      const response = await fetch('/analyze/' + layout, {method: 'POST', body: file});
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error);
+      if (result.boxes['9'].length === 2 && result.boxes['22'].length === 2 && !result.review_candidates?.length) {
+        window.uploadedExchange?.setSource(file, result.boxes);
+      }
+      status.textContent = describe(result);
+      updateMetrics(result);
+      const bitmap = await createImageBitmap(file);
+      try {
+        const [width, height] = result.size;
+        const scale = Math.min(1, 900 / Math.max(width, height));
+        preview.width = Math.round(width * scale);
+        preview.height = Math.round(height * scale);
+        const context = preview.getContext('2d');
+        context.drawImage(bitmap, 0, 0, preview.width, preview.height);
+        context.lineWidth = 2;
+        context.font = '13px sans-serif';
+        for (const [number, boxes] of Object.entries(result.boxes)) {
+          for (const box of boxes) {
+            const [x1, y1, x2, y2] = box.map(value => value * scale);
+            const candidate = String(box) === String(result.candidates?.[number]);
+            const text = candidate ? 'der(' + number + ') candidate' : 'chr' + number;
+            context.strokeStyle = candidate ? '#9e0034' : number === '9' ? '#005fcc' : '#9b4900';
+            context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+            context.fillStyle = '#fff';
+            context.fillRect(x1, Math.max(0, y1 - 17), context.measureText(text).width + 4, 16);
+            context.fillStyle = context.strokeStyle;
+            context.fillText(text, x1 + 2, Math.max(13, y1 - 4));
+          }
+        }
+        preview.hidden = false;
+        preview.setAttribute('aria-label', '검출 상자를 표시한 분석 사진');
+        if (result.review_candidates?.length) {
+          const base = document.createElement('canvas');
+          base.width = preview.width;
+          base.height = preview.height;
+          base.getContext('2d').drawImage(bitmap, 0, 0, base.width, base.height);
+          const selected = new Map();
+          const checkboxes = [];
+          function drawSelection() {
+            context.clearRect(0, 0, preview.width, preview.height);
+            context.drawImage(base, 0, 0);
+            context.lineWidth = 2;
+            for (const [number, boxes] of Object.entries({'9': result.boxes['9'], '22': [...selected.values()].map(row => row.box_xyxy)})) {
+              context.strokeStyle = number === '9' ? '#005fcc' : '#9b4900';
+              for (const box of boxes) {
+                const [x1, y1, x2, y2] = box.map(value => value * scale);
+                context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+              }
+            }
+            preview.setAttribute('aria-label', '사용자가 선택한 22번 후보');
+            selectionStatus.textContent = result.boxes['9'].length !== 2 ?
+              '9번 검출도 확인해야 합니다. 9번 두 개가 검출된 사진에서 재분석할 수 있어요.' :
+              '22번 ' + selected.size + '/2개 선택';
+            recalculate.disabled = selected.size !== 2 || result.boxes['9'].length !== 2;
+            checkboxes.forEach(box => { box.disabled = selected.size === 2 && !box.checked; });
+            const modelBoxes = {'9': result.boxes['9'], '22': [...selected.values()].map(row => row.box_xyxy.map(Math.round))};
+            window.uploadedExchange?.setSource(
+              selected.size === 2 && result.boxes['9'].length === 2 ? file : null, modelBoxes);
+          }
+          for (const row of result.review_candidates) {
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'tool';
+            button.textContent = `${row.rank}위 · 검출 점수 ${row.score.toFixed(3)}`;
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.setAttribute('aria-label', '22번 ' + row.rank + '위 후보 선택');
+            checkboxes.push(checkbox);
+            checkbox.addEventListener('change', () => {
+              if (checkbox.checked) selected.set(row.rank, row);
+              else selected.delete(row.rank);
+              returnToCandidates = null;
+              back.textContent = '← 사진 선택으로';
+              status.textContent = describe(result);
+              updateMetrics(result);
+              drawSelection();
+            });
+            button.addEventListener('click', () => {
+              drawSelection();
+              const [x1, y1, x2, y2] = row.box_xyxy.map(value => value * scale);
+              context.strokeStyle = '#b00061';
+              context.lineWidth = 3;
+              context.strokeRect(x1, y1, x2 - x1, y2 - y1);
+              preview.setAttribute('aria-label', `22번 ${row.rank}위 후보를 강조한 분석 사진`);
+            });
+            item.append(checkbox, button);
+            candidateList.append(item);
+          }
+          candidatePanel.hidden = false;
+          drawSelection();
+          recalculate.onclick = async () => {
+            if (selected.size !== 2 || result.boxes['9'].length !== 2) return;
+            back.disabled = true;
+            recalculate.disabled = true;
+            submit.disabled = true;
+            fileInput.disabled = true;
+            layoutInput.disabled = true;
+            checkboxes.forEach(box => { box.disabled = true; });
+            status.textContent = '선택한 조각으로 재분석 중…';
+            try {
+              const boxes = {'9': result.boxes['9'], '22': [...selected.values()].map(row => row.box_xyxy.map(Math.round))};
+              const response = await fetch('/analyze/corrected', {
+                method: 'POST', body: file, headers: {'X-Chromosome-Boxes': JSON.stringify(boxes)},
+              });
+              const corrected = await response.json();
+              if (!response.ok) throw Error(corrected.error);
+              drawSelection();
+              status.textContent = '사용자 선택 반영 · ' + describe(corrected);
+              updateMetrics(corrected);
+              returnToCandidates = () => {
+                candidatePanel.open = true;
+                drawSelection();
+                status.textContent = describe(result) + ' · 후보를 다시 선택하세요.';
+                updateMetrics(result);
+              };
+              back.textContent = '← 후보 선택으로';
+            } catch (error) {
+              status.textContent = '재분석 실패 · ' + error.message;
+            } finally {
+              back.disabled = false;
+              submit.disabled = false;
+              fileInput.disabled = false;
+              layoutInput.disabled = false;
+              drawSelection();
+            }
+          };
+        }
+      } finally {
+        bitmap.close();
+      }
+    } catch (error) {
+      status.textContent = '분석 실패 · ' + error.message;
+      metrics.textContent = '분석을 완료하지 못했습니다.';
+    } finally {
+      back.disabled = false;
+      submit.disabled = false;
+      fileInput.disabled = false;
+      layoutInput.disabled = false;
+    }
+  });
+}
+</script>

@@ -1,0 +1,107 @@
+<section id="exchange-lab" class="panel source" aria-labelledby="uploaded-model-title">
+  <div class="model-heading"><div><p class="model-eyebrow">SCOPE / 3D STUDIO</p><h2 id="uploaded-model-title">사진 속 염색체를 입체로</h2></div>
+    <button id="uploaded-model-build" class="tool" type="button" disabled>3D 모형 만들기</button></div>
+  <p id="uploaded-model-status" role="status">아직 업로드 사진을 연결하지 않았습니다.</p>
+  <div class="model-stage">
+    <div class="stage-topline" aria-hidden="true"><span>IMAGE-BASED SURFACE</span><b>사진의 윤곽 · 밴드 밝기</b></div>
+    <div class="stage-shadow left" aria-hidden="true"></div><div class="stage-shadow right" aria-hidden="true"></div>
+    <canvas id="uploaded-model-canvas" tabindex="0" aria-label="업로드한 염색체 입체 모형. 드래그 또는 방향키로 회전" style="display:block;width:100%;height:420px;background:#0b1427;touch-action:none;border-radius:12px"></canvas>
+    <div id="uploaded-empty" class="stage-empty"><span class="empty-orbit" aria-hidden="true"></span><strong>선택한 사진으로 만드는 입체 모형</strong><p>모형 만들기를 누르면 실제 조각의 윤곽과 밝기를 바탕으로 표면을 만듭니다.</p></div>
+    <div id="uploaded-stage-labels" class="stage-labels" hidden><span><i></i>9번에서 선택한 조각</span><span><i></i>22번에서 선택한 조각</span></div>
+  </div>
+  <p id="uploaded-sim-note" hidden class="source-note" style="margin:10px 0;padding:8px 12px;border-left:3px solid #b7791f;background:#fff9ec;border-radius:4px"><strong>절단·교환 재생은 시뮬레이션입니다.</strong> t(9;22)가 일어났다면 이렇게 보인다는 예시이며, 이 사진에서 전좌가 확인됐다는 뜻이 아닙니다. <span id="uploaded-sim-verdict"></span></p>
+  <div class="model-actionbar"><div class="tools"><button id="uploaded-play" hidden class="tool primary" type="button" disabled>절단·교환 재생</button><button id="uploaded-pose" class="tool" type="button">정면 보기</button><button id="uploaded-reset" class="tool" type="button">초기화</button></div>
+    <label class="model-zoom">확대 <input id="uploaded-zoom" aria-label="3D 모형 확대" type="range" min="70" max="150" value="100"><output id="uploaded-zoom-label">100%</output></label></div>
+  <div class="model-foot"><p class="model-helper">드래그로 회전 · 방향키로 회전 · 휠로 확대</p>
+  <details id="model-advanced" hidden><summary>조각 선택과 절단선 조절</summary><div class="tools">
+    <label>9번 조각 <select id="uploaded-pair-9"><option value="0">첫 번째</option><option value="1">두 번째</option></select></label>
+    <label>22번 조각 <select id="uploaded-pair-22"><option value="0">첫 번째</option><option value="1">두 번째</option></select></label>
+    <label>9번 절단선 <input id="uploaded-cut-9" type="range" min="5" max="95" value="75"><output id="uploaded-cut-label-9">75%</output></label>
+    <label>22번 절단선 <input id="uploaded-cut-22" type="range" min="5" max="95" value="55"><output id="uploaded-cut-label-22">55%</output></label>
+  </div></details>
+  <details><summary>모형 설명과 한계</summary><p class="source-note">사진의 윤곽과 밝기를 사용한 표면 모형입니다. 두께는 시각화용이며 실제 3D 구조가 아닙니다. 겹친 염색체·희미한 부분은 잘못 분리될 수 있어 원본 확인이 필요합니다.</p></details>
+  </div>
+  <p class="source-note">가장자리 색과 바닥 그림자는 조각 구분과 깊이 표현을 위한 화면 효과입니다.</p>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById('uploaded-' + id);
+  const canvas = el('model-canvas'), status = el('model-status'), build = el('model-build'), play = el('play');
+  const initialYaw = -.24, initialPitch = .10;
+  let source = null, meshes = [], progress = 0, yaw = initialYaw, pitch = initialPitch, frame = null, drag = null, revision = 0;
+  const gl = canvas.getContext('webgl', {antialias:true, alpha:true});
+  let program, uniforms;
+  function stop() { if (frame !== null) cancelAnimationFrame(frame); frame = null; play.textContent = '절단·교환 재생'; }
+  const vertex = `precision mediump float; attribute vec3 position; attribute vec3 normal; attribute float band;
+    uniform float yaw,pitch,aspect,cut,dx,dy,angle,viewScale;
+    varying float tone,sourceY; varying vec3 n;
+    void main(){sourceY=position.y;tone=band;n=normal;
+      vec3 p=position;float c=cos(angle),s=sin(angle);p.xy=mat2(c,s,-s,c)*(p.xy-vec2(0.,cut))+vec2(dx,cut+dy);n.xy=mat2(c,s,-s,c)*n.xy;
+      c=cos(yaw);s=sin(yaw);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);n=vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z);
+      c=cos(pitch);s=sin(pitch);p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);n=vec3(n.x,c*n.y-s*n.z,s*n.y+c*n.z);
+      gl_Position=vec4(p.x*viewScale/aspect,p.y*viewScale,-p.z*.25,1.+p.z*.12);}`;
+  const fragment = `precision mediump float; uniform float cut,portion; uniform vec3 originColor; varying float tone,sourceY; varying vec3 n;
+    void main(){if(portion<.5 && sourceY<cut)discard;if(portion>.5 && sourceY>=cut)discard;
+      vec3 surface=normalize(n);if(!gl_FrontFacing)surface=-surface;
+      vec3 light=normalize(vec3(-.45,.7,1.));
+      float diffuse=max(0.,dot(surface,light));
+      float specular=pow(max(0.,dot(surface,normalize(light+vec3(0.,0.,1.)))),28.);
+      float rim=pow(1.-abs(surface.z),2.5);
+      float seam=0.;  // cut line hidden since 2026-12-01 (no user cut/exchange)
+      vec3 color=vec3(.13+.80*clamp(tone,0.,1.))*(.62+.38*diffuse);
+      color+=vec3(.12,.15,.19)*specular+originColor*rim*.26;
+      color=mix(color,originColor,seam*.8);gl_FragColor=vec4(color,1.);}`;
+  function shader(kind, text) {const s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+  try {
+    if (!gl) throw Error('WebGL을 사용할 수 없습니다. 브라우저 그래픽 가속을 확인하세요.');
+    program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    uniforms=Object.fromEntries(['yaw','pitch','aspect','cut','portion','dx','dy','angle','viewScale','originColor'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  } catch(error) {program=null;status.textContent=error.message;}
+  function clearMeshes(){for(const m of meshes){gl.deleteBuffer(m.v);gl.deleteBuffer(m.f);}meshes=[];}
+  function decode(text,Type){return new Type(Uint8Array.from(atob(text),c=>c.charCodeAt(0)).buffer);}
+  function load(items){clearMeshes();for(const item of items){
+    const vertices=decode(item.mesh.vertices,Float32Array),indices=decode(item.mesh.triangles,Uint16Array);
+    const m={...item,v:gl.createBuffer(),f:gl.createBuffer(),count:indices.length,min:Infinity,max:-Infinity,extent:0};
+    for(let i=0;i<vertices.length;i+=7){m.min=Math.min(m.min,vertices[i+1]);m.max=Math.max(m.max,vertices[i+1]);m.extent=Math.max(m.extent,Math.hypot(vertices[i],vertices[i+1],vertices[i+2]));}
+    gl.bindBuffer(gl.ARRAY_BUFFER,m.v);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.f);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);meshes.push(m);
+  }}
+  function selected(number){return meshes.find(m=>m.number===number && m.index===Number(el('pair-'+number).value));}
+  function cutoff(m){return m.max-(m.max-m.min)*Number(el('cut-'+m.number).value)/100;}
+  function render(){if(!program)return;
+    canvas.width=Math.max(1,Math.round(canvas.clientWidth*Math.min(devicePixelRatio||1,2)));canvas.height=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio||1,2)));
+    gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.useProgram(program);
+    gl.uniform1f(uniforms.yaw,yaw);gl.uniform1f(uniforms.pitch,pitch);gl.uniform1f(uniforms.aspect,canvas.width/canvas.height);
+    const radius=Math.max(.5,...['9','22'].map(number=>selected(number)?.extent||0));
+    const fit=Math.min(1.35,.83*(canvas.width/canvas.height)/(.65+radius),.85/(radius+.18));
+    gl.uniform1f(uniforms.viewScale,fit*Number(el('zoom').value)/100);
+    for(const [index,number] of ['9','22'].entries()) {const m=selected(number);if(!m)continue;const other=selected(number==='9'?'22':'9');
+      const cut=cutoff(m),direction=index===0?1:-1,x=index===0?-.65:.65;
+      const detach=Math.min(1,progress/.35),travel=Math.max(0,Math.min(1,(progress-.4)/.6)),t=travel*travel*(3-2*travel);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.f);
+      for(const [key,count,offset] of [['position',3,0],['normal',3,12],['band',1,24]]){const location=gl.getAttribLocation(program,key);if(location<0)continue;gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,count,gl.FLOAT,false,28,offset);}
+      gl.uniform1f(uniforms.cut,cut);
+      gl.uniform3f(uniforms.originColor,...(index===0?[.42,.86,.92]:[.69,.61,.97]));
+      for(const portion of [0,1]){gl.uniform1f(uniforms.portion,portion);gl.uniform1f(uniforms.dx,x+(portion?direction*1.3*t:0));
+        gl.uniform1f(uniforms.dy,portion?-.18*detach*(1-t)+(other?cutoff(other)-cut:0)*t+direction*.18*Math.sin(Math.PI*t):0);
+        gl.uniform1f(uniforms.angle,portion?direction*.3*Math.sin(Math.PI*t):0);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);}
+    }
+  }
+  window.uploadedExchange={
+    setSource(file,boxes){if(source && source.file===file && JSON.stringify(source.boxes)===JSON.stringify(boxes))return;stop();revision++;source=file&&boxes?{file,boxes}:null;window.scopeUI?.setModelReady(Boolean(source));if(gl)clearMeshes();progress=0;el('empty').hidden=false;el('stage-labels').hidden=true;build.disabled=!source||!program;play.disabled=true;status.textContent=source?'선택한 네 조각이 연결됐습니다. 3D 모형을 만들어 원본과 비교하세요.':'사진을 분석하고 9번·22번을 각각 두 개 선택하세요.';render();}
+  };
+  build.onclick=async()=>{if(!source)return;const version=revision,current=source;build.disabled=true;status.textContent='선택한 사진에서 윤곽과 무늬를 추출하는 중…';try{
+    const response=await fetch('/model/selected',{method:'POST',body:current.file,headers:{'X-Chromosome-Boxes':JSON.stringify(current.boxes)}});const data=await response.json();if(version!==revision)return;if(!response.ok)throw Error(data.error);
+    load(data.specimens);progress=0;play.disabled=false;el('empty').hidden=true;el('stage-labels').hidden=false;status.textContent='업로드한 사진의 9번·22번 모형입니다. 돌려 보며 원본 사진과 비교하세요.';render();
+  }catch(error){if(version===revision)status.textContent='모형 생성 실패 · '+error.message;}finally{if(version===revision)build.disabled=false;}};
+  play.onclick=()=>{if(frame!==null){stop();return;}if(progress>=1)progress=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){progress=1;render();return;}const start=performance.now()-progress*3600;play.textContent='일시정지';function tick(now){progress=Math.min(1,(now-start)/3600);render();if(progress<1)frame=requestAnimationFrame(tick);else stop();}frame=requestAnimationFrame(tick);};
+  el('reset').onclick=()=>{stop();progress=0;yaw=initialYaw;pitch=initialPitch;el('zoom').value='100';el('zoom-label').textContent='100%';el('pose').textContent='정면 보기';render();};
+  el('pose').onclick=()=>{const front=Math.abs(yaw)<.001 && Math.abs(pitch)<.001;yaw=front?initialYaw:0;pitch=front?initialPitch:0;el('pose').textContent=front?'정면 보기':'입체 보기';render();};
+  el('zoom').oninput=()=>{el('zoom-label').textContent=el('zoom').value+'%';render();};
+  for(const number of ['9','22']){el('pair-'+number).onchange=()=>{stop();progress=0;render();};el('cut-'+number).oninput=()=>{stop();progress=0;el('cut-label-'+number).textContent=el('cut-'+number).value+'%';render();};}
+  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];render();};canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
+  canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();yaw+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;pitch=Math.max(-1.3,Math.min(1.3,pitch+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0)));render();};
+  window.addEventListener('resize',render);render();
+})();
+</script>

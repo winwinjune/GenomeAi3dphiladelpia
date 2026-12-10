@@ -1,0 +1,98 @@
+/* SCOPE future theme (Claude, 2026-11-28). Loaded last; overrides the light theme without touching any element id or script.
+   Every selector starts with "body" so it beats the panel <style> blocks that come later in the page. */
+:root{color-scheme:dark;--bg:#050b16;--panel:rgba(12,21,38,.72);--ink:#e6eefb;--muted:#8ea3c2;--line:#1d2c47;--accent:#38d5ef;--accent2:#8b7cff;
+  --glow:0 0 0 1px #38d5ef55,0 0 24px #38d5ef33;--hot:#ff4d7d;--warn:#ffb648;--ok:#46e0b4;--mono:"Cascadia Code",Consolas,"D2Coding",monospace}
+body{background:radial-gradient(1200px 600px at 12% -10%,#12305a 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#2a1f5e 0,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#5d8fd00d 1px,transparent 1px),linear-gradient(90deg,#5d8fd00d 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 75%)}
+body a{color:var(--accent)}
+body ::selection{background:#38d5ef55}
+
+/* header */
+body header{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body .brand{font-family:var(--mono);letter-spacing:.32em;background:linear-gradient(90deg,#7ff0ff,#a897ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body .brand small{font-family:"Malgun Gothic",system-ui,sans-serif;-webkit-text-fill-color:var(--muted);letter-spacing:0}
+body .example-link{color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:999px;transition:.2s}
+body .example-link:hover{color:var(--ink);border-color:var(--accent);box-shadow:var(--glow)}
+
+/* hero */
+body main{margin-top:40px}
+body .hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--accent);margin:0 0 10px}
+body h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.03em;line-height:1.15;background:linear-gradient(100deg,#ffffff 20%,#9fe9ff 60%,#b6a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+body .intro{color:var(--muted);font-size:15px;max-width:60ch}
+body .dimension-tag{background:#0f1d33;border-color:#28406a;color:#9fd8ea}
+body .dimension-tag:before{background:var(--ok);box-shadow:0 0 10px var(--ok);animation:scope-pulse 2.4s infinite}
+@keyframes scope-pulse{50%{opacity:.35}}
+
+/* tabs → segmented control */
+body .workspace-nav{border:1px solid var(--line);border-radius:14px;padding:5px;gap:5px;background:rgba(10,18,33,.7);width:max-content;max-width:100%}
+body .workspace-nav button{border:0;border-radius:10px;padding:9px 18px;color:var(--muted)}
+body .workspace-nav button[aria-pressed="true"]{color:#04111d;background:linear-gradient(100deg,#5fe3f7,#9a8cff);box-shadow:0 4px 22px #38d5ef44}
+body .workspace-nav button:disabled{opacity:.35}
+
+/* panels */
+body .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 20px 60px #0008,inset 0 1px 0 #ffffff0d}
+body h2,body h3{color:var(--ink)}
+body h2{font-size:20px;letter-spacing:-.01em}
+
+/* controls */
+body .tool{background:#0e1a2e;border:1px solid #263a5c;color:var(--ink);border-radius:10px;transition:background .15s,border-color .15s,box-shadow .15s}
+body .tool:hover:not(:disabled){background:#14243e;border-color:var(--accent);box-shadow:var(--glow)}
+body .primary,body #uploaded-model-build{background:linear-gradient(100deg,#2fc7e6,#7c6cff);border:0;color:#fff;font-weight:700;box-shadow:0 6px 24px #38d5ef3a}
+body .primary:hover:not(:disabled),body #uploaded-model-build:hover:not(:disabled){background:linear-gradient(100deg,#4fdcf5,#968aff);box-shadow:0 8px 30px #38d5ef66}
+body .tool[aria-pressed="true"],body .sc-slots button[aria-pressed="true"],body .sc-brush button[aria-pressed="true"]{background:#10304a;border-color:var(--accent);color:#bff4ff;box-shadow:var(--glow)}
+body input[type="file"]{background:#0a1526;border:1px dashed #33507c;color:var(--ink);border-radius:12px;padding:12px}
+body input[type="file"]::file-selector-button{background:#16304f;color:#cdefff;border:1px solid #2e5b86;border-radius:8px;padding:6px 12px;margin-right:10px;cursor:pointer}
+body select{background:#0a1526;border:1px solid #2a4066;color:var(--ink);border-radius:8px;padding:7px 10px}
+body input[type="range"]{accent-color:var(--accent)}
+body .tools label{color:var(--muted)}
+body details{border-top-color:var(--line)}
+body summary{color:#a9bbd6}
+body .source-note{color:var(--muted)}
+body button:focus-visible,body input:focus-visible,body select:focus-visible,body a:focus-visible,body summary:focus-visible,body canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* step indicator → progress track */
+body .sc-steps{gap:0;position:relative;font-size:12px;margin-bottom:22px}
+body .sc-steps li{flex:1;min-width:90px;border:0;border-radius:0;padding:12px 6px 8px;color:#5f7699;border-top:2px solid #1d2c47;text-align:center}
+body .sc-steps li[aria-current]{background:none;color:#bff4ff;border-top-color:var(--accent);box-shadow:0 -6px 18px -8px var(--accent);font-weight:700}
+body #sc-status{color:#cfe0f6;font-size:15px;display:flex;align-items:center;gap:10px}
+body #sc-status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none}
+body #sc-status.error{color:#ff8fae}body #sc-status.error:before{background:var(--hot);box-shadow:0 0 10px var(--hot)}
+
+/* photo + masks */
+body .sc-scroll{background:#08111f;border-color:var(--line);border-radius:12px}
+body .sc-masks canvas{border-color:#2a4066;background:#08111f}
+body #k3-stage{border:1px solid #1f3352;box-shadow:0 0 40px #38d5ef14}
+
+/* verdict cards */
+body .sc-verdict{background:linear-gradient(120deg,#0f1a2e,#0b1424);border:1px solid #23395c;border-left:4px solid #5a6f8f;border-radius:14px;color:var(--ink)}
+body .sc-verdict.suspect{border-color:#ff4d7d66;border-left-color:var(--hot);background:linear-gradient(120deg,#2a0f22,#120c1e);box-shadow:0 0 40px #ff4d7d22}
+body .sc-verdict.not_met{border-color:#38d5ef44;border-left-color:var(--accent);box-shadow:0 0 34px #38d5ef14}
+body .sc-verdict.review{border-color:#ffb64855;border-left-color:var(--warn);background:linear-gradient(120deg,#22190b,#120f0a)}
+body .sc-verdict.held{border-left-color:#7d8aa3}
+body .sc-verdict span,body .sc-verdict small{color:#b7c6dc}
+body .sc-tag{letter-spacing:.02em;color:#7fdcf0}
+body #sc-ph{padding:24px 26px}
+body #sc-ph strong{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+body #sc-ph.suspect strong{color:#ff9ab6;text-shadow:0 0 22px #ff4d7d66}
+body #sc-ph.not_met strong{color:#a6f1ff}
+body #sc-verdict.sc-secondary{opacity:.88}
+body .sc-table th{color:#7f95b6;font-weight:600}body .sc-table td,body .sc-table th{border-bottom-color:var(--line)}
+body .sc-evidence img,body .sc-pair img,body .sc-pair canvas,body #sc-profile{background:#f4f7fb;border-color:#2a4066}
+
+/* chromosome detail */
+body #sc-detail{background:linear-gradient(140deg,#0e1c33,#0a1222);border:1px solid #2a4370;box-shadow:0 0 30px #38d5ef18}
+body .sc-pair figure{color:var(--muted)}
+
+/* next action + 3D studio */
+body .next-action{background:linear-gradient(110deg,#0f2440,#16173a);border:1px solid #2b4570;box-shadow:0 0 40px #7c6cff1c}
+body .next-action strong{color:var(--ink)}body .next-action p{color:var(--muted)}
+body #exchange-lab{border-color:var(--line);box-shadow:0 20px 60px #0009}
+body .model-eyebrow{font-family:var(--mono);color:var(--accent)}
+body .model-actionbar{background:#0a1323;border-top:1px solid var(--line)}
+body .model-zoom{color:var(--muted)}
+body #uploaded-sim-note{background:#1d160a!important;border-left-color:var(--warn)!important;color:#e9d5b0}
+body #uploaded-sim-note strong{color:#ffd28a}
+body footer{color:#6a7f9f;border-top:1px solid var(--line);padding-top:16px}
+
+@media (prefers-reduced-motion:reduce){body .dimension-tag:before{animation:none}body .tool,body .example-link{transition:none}}
+@media(max-width:640px){body .workspace-nav{width:100%}body .workspace-nav button{flex:1;padding:9px 8px}body .sc-steps li{min-width:0}}

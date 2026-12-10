@@ -1,0 +1,84 @@
+{
+  "Mroczkowska_2022_patient": {
+    "image": "mroczkowska2022_figure1.png",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8818218/",
+    "image_url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs12920-022-01169-0/MediaObjects/12920_2022_1169_Fig1_HTML.png",
+    "panel": "Figure 1A",
+    "label_basis": "The original labels and red arrows identify the derivatives in the numbered 9 and 22 pairs.",
+    "image_size": [
+      1594,
+      2280
+    ],
+    "boxes": {
+      "chr9": {
+        "normal_homolog": [
+          714,
+          458,
+          793,
+          571
+        ],
+        "derivative": [
+          793,
+          463,
+          877,
+          574
+        ]
+      },
+      "chr22": {
+        "normal_homolog": [
+          855,
+          1117,
+          926,
+          1169
+        ],
+        "derivative": [
+          926,
+          1117,
+          967,
+          1169
+        ]
+      }
+    }
+  },
+  "Vinhas_2018_patient": {
+    "image": "vinhas2018_figure1.jpg",
+    "source_url": "https://haematologica.org/article/view/8684",
+    "image_url": "https://haematologica.org/article/download/8684/60711/61320",
+    "panel": "Figure 1 A1",
+    "label_basis": "Black arrows identify the left member of each numbered pair in the single-Ph A1 panel. The source caption documents trisomy 8 in the same panel.",
+    "image_size": [
+      1004,
+      1280
+    ],
+    "boxes": {
+      "chr9": {
+        "normal_homolog": [
+          290,
+          132,
+          306,
+          162
+        ],
+        "derivative": [
+          275,
+          132,
+          290,
+          162
+        ]
+      },
+      "chr22": {
+        "normal_homolog": [
+          324,
+          336,
+          340,
+          353
+        ],
+        "derivative": [
+          311,
+          336,
+          324,
+          353
+        ]
+      }
+    }
+  }
+}

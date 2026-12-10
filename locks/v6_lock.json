@@ -1,0 +1,8 @@
+{
+ "locked_at": "2026-11-28T13:57:41",
+ "folder": "outputs/ph_model_v6/20261128_135740",
+ "model": "a9c15b370fb77f4b91dbb6f585614764b251851c9f4ca942dd601af5a53e0dca",
+ "decision": "484fb421db7025457f103c0085454ed4d19e38045b596f0a968f41d6f95a4ded",
+ "mask_code": "b406ceaeccc9a2e0cb4e6e30eb4e0a618b525c2aa85bd347427955773ea98e0a",
+ "eval_code": "8ecbaccaf3b91cbf6f6298d3945caaa1581b12904fa00bfbcd2350aa82fc0c21"
+}
