@@ -1,0 +1,652 @@
+{
+  "purpose": "pilot_source_photo_holdout_within_TVG_train",
+  "seed": 42,
+  "rows": [
+    {
+      "id": "d418c5e785de2d1897a96997",
+      "source": "104691.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\104691.jpg",
+      "source_sha256": "351f9ed404cca614cde1f2531d3bd36bc9fca443796fe80349e115862dc2f422",
+      "number": "9",
+      "box": [
+        188,
+        178,
+        249,
+        245
+      ],
+      "crop_bounds": [
+        161,
+        151,
+        276,
+        272
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\d418c5e785de2d1897a96997\\20261121T111156_039698Z_7edf0fd2.png",
+      "mask_sha256": "6dec4b587a20e6904e4c8125dc43d439e2bad993912b9d2da2e8ff23a9a5d8be",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "fa4c1e69fe1b549958561c14",
+      "source": "104691.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\104691.jpg",
+      "source_sha256": "351f9ed404cca614cde1f2531d3bd36bc9fca443796fe80349e115862dc2f422",
+      "number": "9",
+      "box": [
+        344,
+        413,
+        422,
+        460
+      ],
+      "crop_bounds": [
+        313,
+        382,
+        453,
+        491
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\fa4c1e69fe1b549958561c14\\20261121T111206_899238Z_9b37b0c5.png",
+      "mask_sha256": "ca1e57a9cf3fe02311c4f1cb9c30d43ae44c76d24d9e0b9f95587c0780d1c1b8",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "78635b6ecd2eae7c7fbc5b09",
+      "source": "104691.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\104691.jpg",
+      "source_sha256": "351f9ed404cca614cde1f2531d3bd36bc9fca443796fe80349e115862dc2f422",
+      "number": "22",
+      "box": [
+        139,
+        297,
+        168,
+        342
+      ],
+      "crop_bounds": [
+        121,
+        279,
+        186,
+        360
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\78635b6ecd2eae7c7fbc5b09\\20261121T111220_051685Z_005dd247.png",
+      "mask_sha256": "f42a4a8017241e945dc4df3517c6da54609cabf0e0f557eeb60ca1707df6e054",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "72f9bc0a806f482223c33303",
+      "source": "104691.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\104691.jpg",
+      "source_sha256": "351f9ed404cca614cde1f2531d3bd36bc9fca443796fe80349e115862dc2f422",
+      "number": "22",
+      "box": [
+        192,
+        294,
+        220,
+        334
+      ],
+      "crop_bounds": [
+        176,
+        278,
+        236,
+        350
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\72f9bc0a806f482223c33303\\20261121T111241_436307Z_24817cac.png",
+      "mask_sha256": "475880c1143041b095cb656086b54819558642fc60b035d8faf60dbadae54946",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "794c38ad482a2c021828c30c",
+      "source": "1056971.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1056971.jpg",
+      "source_sha256": "8cbf5ffbc847d3bc1bbaee98f049d788d7c37c478f75aed524ed125af43705fc",
+      "number": "22",
+      "box": [
+        197,
+        224,
+        252,
+        263
+      ],
+      "crop_bounds": [
+        175,
+        202,
+        274,
+        285
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\794c38ad482a2c021828c30c\\20261121T111252_151382Z_e37b069a.png",
+      "mask_sha256": "66e4f2b7bb7c5663bbaa27239c5b65ae4990f5c0fc1b5d980109b5e71e463d8d",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "37cf312c7114d60763d181ec",
+      "source": "1056971.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1056971.jpg",
+      "source_sha256": "8cbf5ffbc847d3bc1bbaee98f049d788d7c37c478f75aed524ed125af43705fc",
+      "number": "22",
+      "box": [
+        164,
+        375,
+        200,
+        418
+      ],
+      "crop_bounds": [
+        147,
+        358,
+        217,
+        435
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\37cf312c7114d60763d181ec\\20261121T111255_510449Z_1e36b26a.png",
+      "mask_sha256": "d7ec22876e907f2519f2a0be78431e2cc11e864c94b505360fcb284070a22810",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "8a9e1034a085fbd3f4c73ab4",
+      "source": "103203.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\103203.jpg",
+      "source_sha256": "eae2b46b6eb3424184964299df10f6ce7c89b44084a877a34354f9ef046da49d",
+      "number": "9",
+      "box": [
+        261,
+        132,
+        312,
+        206
+      ],
+      "crop_bounds": [
+        231,
+        102,
+        342,
+        236
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\8a9e1034a085fbd3f4c73ab4\\20261121T111309_527425Z_3249de89.png",
+      "mask_sha256": "045f167ad48959f055a52f4a5b9d581eecd87c97c124b5af80672be21beb216e",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "a9a59d75aab85f002fbbeabf",
+      "source": "1055082.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1055082.jpg",
+      "source_sha256": "37079120e0bb3d70e952c7393a75e45b6c0c0a054ad07af41d5eacb88c4d9234",
+      "number": "9",
+      "box": [
+        265,
+        629,
+        328,
+        734
+      ],
+      "crop_bounds": [
+        223,
+        587,
+        370,
+        776
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\a9a59d75aab85f002fbbeabf\\20261121T111327_992486Z_5a92c4be.png",
+      "mask_sha256": "b9a2b13f890510d168bd22c72dd4235a2dfc6913ef10bd101264bc7c3b788d26",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "a80e3c19eb5fdebd0991358f",
+      "source": "1071414.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1071414.jpg",
+      "source_sha256": "91faef7220412508741faf4c98fd54d53aab31c052209b66fa2845b6c5f05dfa",
+      "number": "22",
+      "box": [
+        352,
+        360,
+        398,
+        407
+      ],
+      "crop_bounds": [
+        333,
+        341,
+        417,
+        426
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\a80e3c19eb5fdebd0991358f\\20261121T111354_072825Z_15aeaa75.png",
+      "mask_sha256": "e18fcefa2dc9bd4341cf47af6dbadf4b4b30df9cb713464674238a2a4cf2881d",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "1c30cc4e5e1aff530a05d2ec",
+      "source": "1070843.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1070843.jpg",
+      "source_sha256": "3754e71a3b67924fe77077673c2b90c8f9a94ce1bba641638acdd52db8257af7",
+      "number": "9",
+      "box": [
+        123,
+        261,
+        225,
+        306
+      ],
+      "crop_bounds": [
+        82,
+        220,
+        266,
+        347
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\1c30cc4e5e1aff530a05d2ec\\20261121T111412_754318Z_d37a796f.png",
+      "mask_sha256": "fe8a8a9a19dccf37072812907ddf985c481931b2043c3f8330a1f479dfda5f59",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "4f064ba1ca9dc4301b879f33",
+      "source": "1070843.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1070843.jpg",
+      "source_sha256": "3754e71a3b67924fe77077673c2b90c8f9a94ce1bba641638acdd52db8257af7",
+      "number": "9",
+      "box": [
+        216,
+        461,
+        301,
+        546
+      ],
+      "crop_bounds": [
+        182,
+        427,
+        335,
+        580
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\4f064ba1ca9dc4301b879f33\\20261121T111422_225691Z_6a4431fb.png",
+      "mask_sha256": "d1bb9c4c974dfa881bda9a8075089dc10fedb38cfa2985ddf9efd28999ee6549",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "0277088e1fc6a0fdd159172a",
+      "source": "1056991.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1056991.jpg",
+      "source_sha256": "ee0043892034e7307ebc6f31e3202ea7e1f2a75824ac086c1116478d82578660",
+      "number": "9",
+      "box": [
+        654,
+        226,
+        738,
+        281
+      ],
+      "crop_bounds": [
+        620,
+        192,
+        772,
+        315
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\0277088e1fc6a0fdd159172a\\20261121T111437_012418Z_ccc15ed8.png",
+      "mask_sha256": "a6daf1b95b5b836eed27a152d824de058a49cc6caad4e536d2a78b1f0cadecd0",
+      "touches_crop_edge": false,
+      "partition": "holdout"
+    },
+    {
+      "id": "9aa9413029ae5658134b8d23",
+      "source": "1056991.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1056991.jpg",
+      "source_sha256": "ee0043892034e7307ebc6f31e3202ea7e1f2a75824ac086c1116478d82578660",
+      "number": "9",
+      "box": [
+        459,
+        385,
+        563,
+        423
+      ],
+      "crop_bounds": [
+        417,
+        343,
+        605,
+        465
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\9aa9413029ae5658134b8d23\\20261121T111441_239561Z_218af99c.png",
+      "mask_sha256": "e147144a420a7d43eddf29e4b1cdd053813cbce2950e5c910653c22be2c21efa",
+      "touches_crop_edge": false,
+      "partition": "holdout"
+    },
+    {
+      "id": "708dd260bf7c8278dd5a8a3f",
+      "source": "1052352.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1052352.jpg",
+      "source_sha256": "26eec553b8fb5f99b98420043622745c6d9077c75ca011fd1804e3d4b6a028c2",
+      "number": "9",
+      "box": [
+        784,
+        160,
+        840,
+        239
+      ],
+      "crop_bounds": [
+        752,
+        128,
+        872,
+        271
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\708dd260bf7c8278dd5a8a3f\\20261121T111450_831689Z_50573b6c.png",
+      "mask_sha256": "6e21118e0605e9b6787789b5359b67853cb864c0776d3bd586cb795e5eaf2243",
+      "touches_crop_edge": true,
+      "partition": "fit"
+    },
+    {
+      "id": "dfa75fd517e875d72ca9d2da",
+      "source": "1080253.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1080253.jpg",
+      "source_sha256": "c79aae326dbf56253aff392134022e5aaad8766b1080f1771b5da186fd7f4b45",
+      "number": "22",
+      "box": [
+        514,
+        86,
+        562,
+        135
+      ],
+      "crop_bounds": [
+        494,
+        66,
+        582,
+        155
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\dfa75fd517e875d72ca9d2da\\20261121T111501_527180Z_af0fd10f.png",
+      "mask_sha256": "32bca31107531de2019e57bf7eea07921d866d5721b93f4396575d6559c6bbe0",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "b56eeb01585fdea94cefddfb",
+      "source": "1080253.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1080253.jpg",
+      "source_sha256": "c79aae326dbf56253aff392134022e5aaad8766b1080f1771b5da186fd7f4b45",
+      "number": "22",
+      "box": [
+        202,
+        174,
+        230,
+        232
+      ],
+      "crop_bounds": [
+        179,
+        151,
+        253,
+        255
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\b56eeb01585fdea94cefddfb\\20261121T111509_941197Z_c29fb53d.png",
+      "mask_sha256": "0dc3cbb7d6382186bbfef0c078c65c1e168242162a2e8fa12ec227b328eb2980",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "22e575f4c576e78d16497863",
+      "source": "1057943.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1057943.jpg",
+      "source_sha256": "6df18a4912b3a0ecd6a4d3f75df825e982128415d86048997b2397160cac1581",
+      "number": "9",
+      "box": [
+        522,
+        272,
+        626,
+        318
+      ],
+      "crop_bounds": [
+        480,
+        230,
+        668,
+        360
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\22e575f4c576e78d16497863\\20261121T111520_415381Z_fce1f06e.png",
+      "mask_sha256": "7829cc0426e84cd4fd42d3d506ffb284bf14ed81ece754368eade771d89e0704",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "7678f3828bdb7da73dd8eaa8",
+      "source": "1057943.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1057943.jpg",
+      "source_sha256": "6df18a4912b3a0ecd6a4d3f75df825e982128415d86048997b2397160cac1581",
+      "number": "9",
+      "box": [
+        209,
+        288,
+        260,
+        391
+      ],
+      "crop_bounds": [
+        168,
+        247,
+        301,
+        432
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\7678f3828bdb7da73dd8eaa8\\20261121T111527_593076Z_c3b945e7.png",
+      "mask_sha256": "5cde06ad66c3bff778883246d4ae0b421c9df9b35e6b079e5d520ab276d54b57",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "dc0c7ecee62d4c24b121b74b",
+      "source": "1080764.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1080764.jpg",
+      "source_sha256": "78f1a2d11da677d1eb0042c392d8d2d9cb87a6996efb06aadc6a1306030a3f9e",
+      "number": "22",
+      "box": [
+        431,
+        200,
+        476,
+        235
+      ],
+      "crop_bounds": [
+        413,
+        182,
+        494,
+        253
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\dc0c7ecee62d4c24b121b74b\\20261121T111543_307869Z_39e5512d.png",
+      "mask_sha256": "ed73d5e48811a313d194540944633bb14c9fbf3e508eec1e1b44b262f3b2206b",
+      "touches_crop_edge": false,
+      "partition": "holdout"
+    },
+    {
+      "id": "795e0155b0a739a264d2755e",
+      "source": "1053553.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1053553.jpg",
+      "source_sha256": "b68e59f845e16a18f0171bcc1a4fcd512a0f26038991234522103ff67d324bde",
+      "number": "9",
+      "box": [
+        623,
+        105,
+        663,
+        192
+      ],
+      "crop_bounds": [
+        588,
+        70,
+        698,
+        227
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\795e0155b0a739a264d2755e\\20261121T111554_636756Z_9a7937e6.png",
+      "mask_sha256": "9f8aec2f70c9fe82a8a5daaf563f72e4fe046d9e798873d38dce99711fea7710",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "834055ba7724c2f1eddb7b86",
+      "source": "1053553.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1053553.jpg",
+      "source_sha256": "b68e59f845e16a18f0171bcc1a4fcd512a0f26038991234522103ff67d324bde",
+      "number": "9",
+      "box": [
+        267,
+        11,
+        335,
+        83
+      ],
+      "crop_bounds": [
+        238,
+        0,
+        364,
+        112
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\834055ba7724c2f1eddb7b86\\20261121T111609_423568Z_2d151e2f.png",
+      "mask_sha256": "8118df8c05e0514147decfe3024487a25984f2e91fcf1111ff7569627fe64ed3",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "1c8ae6111bc1b77d098d4f62",
+      "source": "1053553.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1053553.jpg",
+      "source_sha256": "b68e59f845e16a18f0171bcc1a4fcd512a0f26038991234522103ff67d324bde",
+      "number": "22",
+      "box": [
+        246,
+        280,
+        274,
+        323
+      ],
+      "crop_bounds": [
+        229,
+        263,
+        291,
+        340
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\1c8ae6111bc1b77d098d4f62\\20261121T111619_837678Z_969f5015.png",
+      "mask_sha256": "dc51f6ff4de1ac93d951a2ae3985e8c197c67d5d6585d6ca2c660786214428b8",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "0579bcbbabb0abb6a3b46dee",
+      "source": "1056111.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1056111.jpg",
+      "source_sha256": "c8ee02bb3cf083f29e3a627fc639868cd906b81339ad6876f1072b21a1610531",
+      "number": "9",
+      "box": [
+        283,
+        269,
+        336,
+        391
+      ],
+      "crop_bounds": [
+        234,
+        220,
+        385,
+        440
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\0579bcbbabb0abb6a3b46dee\\20261121T111631_054491Z_0de5a279.png",
+      "mask_sha256": "f613d33ec73010c1f64532266f3aec06168e1d0555305f18833547b5d92be42f",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "d5f954fcce1d4f37b4867995",
+      "source": "1057693.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1057693.jpg",
+      "source_sha256": "a45804d1fcdfea4e4c6b8224bfee908347c84c0b57cd2b168ba9717db64a12d0",
+      "number": "9",
+      "box": [
+        68,
+        82,
+        152,
+        159
+      ],
+      "crop_bounds": [
+        34,
+        48,
+        186,
+        193
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\d5f954fcce1d4f37b4867995\\20261121T111650_867657Z_8d8c8817.png",
+      "mask_sha256": "b409ac8e1813af74a03884447be69e891820aebaf866da297a1dbb1d6cfb4804",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "61da42cc503c49920eb2dae9",
+      "source": "1057693.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1057693.jpg",
+      "source_sha256": "a45804d1fcdfea4e4c6b8224bfee908347c84c0b57cd2b168ba9717db64a12d0",
+      "number": "9",
+      "box": [
+        375,
+        153,
+        414,
+        289
+      ],
+      "crop_bounds": [
+        321,
+        99,
+        468,
+        343
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\61da42cc503c49920eb2dae9\\20261121T111703_802882Z_d3ce28f3.png",
+      "mask_sha256": "f7d095b96255c7cf4a55b63b8e332ce8221286788c37e869ebdc33a0eaf8e427",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "07ae70ee019ba47e8a7a6566",
+      "source": "1057693.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1057693.jpg",
+      "source_sha256": "a45804d1fcdfea4e4c6b8224bfee908347c84c0b57cd2b168ba9717db64a12d0",
+      "number": "22",
+      "box": [
+        356,
+        180,
+        386,
+        252
+      ],
+      "crop_bounds": [
+        327,
+        151,
+        415,
+        281
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\07ae70ee019ba47e8a7a6566\\20261121T111711_329468Z_bf75679c.png",
+      "mask_sha256": "dd3137a96d1a84c5cd70d9bb534852a71c170d123f118fd1abb2c37ad540b7a7",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "9b3974e7c815963bfedce976",
+      "source": "1050971.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\1050971.jpg",
+      "source_sha256": "6beaee8306e9fb7b3676b065639f6cd40afc6aa92f7f913c6ae1ecdc82fdee2f",
+      "number": "9",
+      "box": [
+        332,
+        313,
+        402,
+        403
+      ],
+      "crop_bounds": [
+        296,
+        277,
+        438,
+        439
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\9b3974e7c815963bfedce976\\20261121T111726_704474Z_1d7a0f8c.png",
+      "mask_sha256": "b1c06754df3a22039e0d46ebf7e509fed7fb4d6b7699beeca63011315644774a",
+      "touches_crop_edge": false,
+      "partition": "fit"
+    },
+    {
+      "id": "2c44f3d74ceef09c0ef0b81b",
+      "source": "104832.jpg",
+      "image_path": "C:\\chromosome_ai\\tvg_stage2\\images\\104832.jpg",
+      "source_sha256": "c16e8085c71292e75112d23d55acfc44a106ebe2a6670bb3ec5c6d5021fcb333",
+      "number": "22",
+      "box": [
+        185,
+        392,
+        214,
+        450
+      ],
+      "crop_bounds": [
+        162,
+        369,
+        237,
+        473
+      ],
+      "mask_path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\mask_annotations_v1\\records\\2c44f3d74ceef09c0ef0b81b\\20261121T111741_902864Z_9f30c42d.png",
+      "mask_sha256": "d89b9cd58e7aae10d6f333728508b70418b188a9940666d1d3d410adfbb0b011",
+      "touches_crop_edge": false,
+      "partition": "holdout"
+    }
+  ],
+  "original_dataset_split": "train",
+  "warning": "User masks are not expert-certified truth; patient grouping unavailable. No original TVG validation/test images used."
+}

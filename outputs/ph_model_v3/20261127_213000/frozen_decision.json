@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-11-27T22:00",
+ "rule": "score = logit(CNN v3 mean over 8 views) + logit(size v2 probability); call t(9;22) if score > threshold",
+ "cnn": "outputs/ph_model_v3/20261127_213000/best.pt (PH_PROFILE=v3: v2 + label-independent mask-error augmentation)",
+ "size": "ph_eval_v1.fit_size_model() (v2 features [r22, r9], synthetic TRAIN, seed 5); probabilities clipped to [1e-4, 1-1e-4] before logit",
+ "threshold": -5.55,
+ "threshold_source": "midpoint of the best-accuracy interval (-5.71, -5.40) on the 52-case USED development pool (27 dev + former holdout 25); 51/52 there, leave-one-out-threshold estimate 50/52 (96.2%). Chosen among ~12 candidate combinations on the same pool, so it is optimistic.",
+ "pieces": "panels13 reviewed masks / karyogram masks as in ph_eval_v1; hand boxes -> ph_holdout_masks for figure sets",
+ "margin_warning": "normal cases at -5.71 sit 0.16 below the threshold; specificity on fresh normals is the main risk",
+ "next": "fresh held-out never seen by any rule is required before any accuracy claim"
+}

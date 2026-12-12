@@ -1,0 +1,566 @@
+{
+  "input_training": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\invariant_training_v6\\20261121_235210_475417",
+  "model": "E_length_negative_shape_positive",
+  "head_sha256": "825b79cd57791c7b0d76a6e050d4c181b824cedce33e1b892d1268323b9b3b71",
+  "threshold": -0.025905132293701172,
+  "missed_sources": [
+    "CELL_Atlas_CML",
+    "CELL_Atlas_ALL",
+    "Mroczkowska_2022_patient"
+  ],
+  "cases": [
+    {
+      "source": "CELL_Atlas_CML",
+      "input_sha256": "5fb0ff4c89aa1f8fb8b50620d9e34110e60385bff63da43f22b5acb6d636bd5c",
+      "crop_details": [
+        {
+          "number": "9",
+          "index": 0,
+          "source_role": "normal_homolog",
+          "box": [
+            269,
+            250,
+            389,
+            535
+          ],
+          "original_box_size": [
+            120,
+            285
+          ],
+          "mask": {
+            "status": "passes_geometry",
+            "flags": [],
+            "area": 13817,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.675,
+            "span_y": 0.7964912280701755,
+            "branch_ratio": 0.0,
+            "crop_bounds": [
+              155,
+              136,
+              503,
+              649
+            ]
+          },
+          "upright_size": [
+            80,
+            228
+          ]
+        },
+        {
+          "number": "9",
+          "index": 1,
+          "source_role": "derivative",
+          "box": [
+            390,
+            228,
+            518,
+            590
+          ],
+          "original_box_size": [
+            128,
+            362
+          ],
+          "mask": {
+            "status": "passes_geometry",
+            "flags": [],
+            "area": 18383,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.7109375,
+            "span_y": 0.8591160220994475,
+            "branch_ratio": 0.0,
+            "crop_bounds": [
+              245,
+              83,
+              663,
+              735
+            ]
+          },
+          "upright_size": [
+            85,
+            312
+          ]
+        },
+        {
+          "number": "22",
+          "index": 0,
+          "source_role": "normal_homolog",
+          "box": [
+            760,
+            425,
+            871,
+            590
+          ],
+          "original_box_size": [
+            111,
+            165
+          ],
+          "mask": {
+            "status": "passes_geometry",
+            "flags": [],
+            "area": 6181,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.7387387387387387,
+            "span_y": 0.7090909090909091,
+            "branch_ratio": 0.0,
+            "crop_bounds": [
+              694,
+              359,
+              937,
+              656
+            ]
+          },
+          "upright_size": [
+            81,
+            119
+          ]
+        },
+        {
+          "number": "22",
+          "index": 1,
+          "source_role": "derivative",
+          "box": [
+            661,
+            429,
+            758,
+            568
+          ],
+          "original_box_size": [
+            97,
+            139
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "short_extent"
+            ],
+            "area": 3881,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.6288659793814433,
+            "span_y": 0.6402877697841727,
+            "branch_ratio": 0.0,
+            "crop_bounds": [
+              605,
+              373,
+              814,
+              624
+            ]
+          },
+          "upright_size": [
+            61,
+            89
+          ]
+        }
+      ],
+      "saved_score": -2.482370615005493,
+      "scores": {
+        "heuristic": {
+          "score": -5.681297302246094,
+          "exceeds_threshold": false
+        },
+        "learned": {
+          "score": -2.482370615005493,
+          "exceeds_threshold": false
+        }
+      },
+      "linear_terms": {
+        "heuristic": {
+          "chr9_standardized_feature_term": -1.6652655601501465,
+          "chr22_standardized_feature_term": 0.8655967116355896,
+          "bias": -4.881628036499023,
+          "sum": -5.68129688501358,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        },
+        "learned": {
+          "chr9_standardized_feature_term": -0.77195805311203,
+          "chr22_standardized_feature_term": 3.171215534210205,
+          "bias": -4.881628036499023,
+          "sum": -2.4823705554008484,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        }
+      },
+      "review_flag_counts": {
+        "short_extent": 1
+      }
+    },
+    {
+      "source": "CELL_Atlas_ALL",
+      "input_sha256": "40d71f4462b668feee95d1e96c46f207cd96fa2158afffd491c9dd52743219ad",
+      "crop_details": [
+        {
+          "number": "9",
+          "index": 0,
+          "source_role": "derivative",
+          "box": [
+            432,
+            300,
+            560,
+            529
+          ],
+          "original_box_size": [
+            128,
+            229
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "branch_review"
+            ],
+            "area": 11364,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.6640625,
+            "span_y": 0.8296943231441049,
+            "branch_ratio": 0.29739778441295983,
+            "crop_bounds": [
+              340,
+              208,
+              652,
+              621
+            ]
+          },
+          "upright_size": [
+            85,
+            190
+          ]
+        },
+        {
+          "number": "9",
+          "index": 1,
+          "source_role": "normal_homolog",
+          "box": [
+            309,
+            290,
+            432,
+            513
+          ],
+          "original_box_size": [
+            123,
+            223
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "branch_review"
+            ],
+            "area": 9296,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.6585365853658537,
+            "span_y": 0.7757847533632287,
+            "branch_ratio": 0.3031591603704066,
+            "crop_bounds": [
+              220,
+              201,
+              521,
+              602
+            ]
+          },
+          "upright_size": [
+            77,
+            173
+          ]
+        },
+        {
+          "number": "22",
+          "index": 0,
+          "source_role": "derivative",
+          "box": [
+            663,
+            405,
+            749,
+            500
+          ],
+          "original_box_size": [
+            86,
+            95
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "short_extent"
+            ],
+            "area": 1955,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.5348837209302325,
+            "span_y": 0.6210526315789474,
+            "branch_ratio": 0.12671950362687115,
+            "crop_bounds": [
+              625,
+              367,
+              787,
+              538
+            ]
+          },
+          "upright_size": [
+            48,
+            61
+          ]
+        },
+        {
+          "number": "22",
+          "index": 1,
+          "source_role": "normal_homolog",
+          "box": [
+            750,
+            406,
+            856,
+            525
+          ],
+          "original_box_size": [
+            106,
+            119
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "short_extent",
+              "branch_review"
+            ],
+            "area": 3432,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.6037735849056604,
+            "span_y": 0.680672268907563,
+            "branch_ratio": 0.22342868206429814,
+            "crop_bounds": [
+              702,
+              358,
+              904,
+              573
+            ]
+          },
+          "upright_size": [
+            64,
+            81
+          ]
+        }
+      ],
+      "saved_score": -2.9283998012542725,
+      "scores": {
+        "heuristic": {
+          "score": -3.080974578857422,
+          "exceeds_threshold": false
+        },
+        "learned": {
+          "score": -2.9283998012542725,
+          "exceeds_threshold": false
+        }
+      },
+      "linear_terms": {
+        "heuristic": {
+          "chr9_standardized_feature_term": -0.10224652290344238,
+          "chr22_standardized_feature_term": 1.902900218963623,
+          "bias": -4.881628036499023,
+          "sum": -3.0809743404388428,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        },
+        "learned": {
+          "chr9_standardized_feature_term": 0.011714577674865723,
+          "chr22_standardized_feature_term": 1.9415136575698853,
+          "bias": -4.881628036499023,
+          "sum": -2.9283998012542725,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        }
+      },
+      "review_flag_counts": {
+        "branch_review": 3,
+        "short_extent": 2
+      }
+    },
+    {
+      "source": "Mroczkowska_2022_patient",
+      "input_sha256": "3a9c7c1b50c67b263ec1868b4c7ed67305e8aee10fe41dbb951c8ff66cc79341",
+      "crop_details": [
+        {
+          "number": "9",
+          "index": 0,
+          "source_role": "normal_homolog",
+          "box": [
+            714,
+            458,
+            793,
+            571
+          ],
+          "original_box_size": [
+            79,
+            113
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "branch_review"
+            ],
+            "area": 3328,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.7341772151898734,
+            "span_y": 0.7345132743362832,
+            "branch_ratio": 0.22290785594778234,
+            "crop_bounds": [
+              669,
+              413,
+              838,
+              616
+            ]
+          },
+          "upright_size": [
+            58,
+            83
+          ]
+        },
+        {
+          "number": "9",
+          "index": 1,
+          "source_role": "derivative",
+          "box": [
+            793,
+            463,
+            877,
+            574
+          ],
+          "original_box_size": [
+            84,
+            111
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "detached_components"
+            ],
+            "area": 3337,
+            "other_component_pixels": 272,
+            "inside_fraction": 1.0,
+            "span_x": 0.7142857142857143,
+            "span_y": 0.7837837837837838,
+            "branch_ratio": 0.10405718731189484,
+            "crop_bounds": [
+              749,
+              419,
+              921,
+              618
+            ]
+          },
+          "upright_size": [
+            58,
+            89
+          ]
+        },
+        {
+          "number": "22",
+          "index": 0,
+          "source_role": "normal_homolog",
+          "box": [
+            855,
+            1117,
+            926,
+            1169
+          ],
+          "original_box_size": [
+            71,
+            52
+          ],
+          "mask": {
+            "status": "review",
+            "flags": [
+              "branch_review"
+            ],
+            "area": 1189,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.7605633802816901,
+            "span_y": 0.6538461538461539,
+            "branch_ratio": 0.4933167917800548,
+            "crop_bounds": [
+              827,
+              1089,
+              954,
+              1197
+            ]
+          },
+          "upright_size": [
+            34,
+            54
+          ]
+        },
+        {
+          "number": "22",
+          "index": 1,
+          "source_role": "derivative",
+          "box": [
+            926,
+            1117,
+            967,
+            1169
+          ],
+          "original_box_size": [
+            41,
+            52
+          ],
+          "mask": {
+            "status": "passes_geometry",
+            "flags": [],
+            "area": 618,
+            "other_component_pixels": 0,
+            "inside_fraction": 1.0,
+            "span_x": 0.7073170731707317,
+            "span_y": 0.7115384615384616,
+            "branch_ratio": 0.04645348125355517,
+            "crop_bounds": [
+              905,
+              1096,
+              988,
+              1190
+            ]
+          },
+          "upright_size": [
+            28,
+            37
+          ]
+        }
+      ],
+      "saved_score": -5.4125752449035645,
+      "scores": {
+        "heuristic": {
+          "score": -4.107877731323242,
+          "exceeds_threshold": false
+        },
+        "learned": {
+          "score": -5.4125752449035645,
+          "exceeds_threshold": false
+        }
+      },
+      "linear_terms": {
+        "heuristic": {
+          "chr9_standardized_feature_term": -0.534630298614502,
+          "chr22_standardized_feature_term": 1.3083806037902832,
+          "bias": -4.881628036499023,
+          "sum": -4.107877731323242,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        },
+        "learned": {
+          "chr9_standardized_feature_term": -0.4175160825252533,
+          "chr22_standardized_feature_term": -0.11343115568161011,
+          "bias": -4.881628036499023,
+          "sum": -5.412575274705887,
+          "warning": "Linear standardized feature terms; not biological importance or lesion location"
+        }
+      },
+      "review_flag_counts": {
+        "branch_review": 2,
+        "detached_components": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Only three reused reference positives, no pixel ground truth",
+    "Heuristic input scoring is a preprocessing sensitivity check, not an approved repair",
+    "Linear contribution signs are not causal or biological explanations",
+    "No retraining, threshold tuning, diagnosis, or deployment"
+  ]
+}

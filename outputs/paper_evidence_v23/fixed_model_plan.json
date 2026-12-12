@@ -1,0 +1,36 @@
+{
+  "case_group_id": "doi:10.3892/mco.2015.641:case1",
+  "heads": {
+    "E_length_negative_shape_positive": {
+      "path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\invariant_training_v6\\20261121_235210_475417\\E_length_negative_shape_positive_head.npz",
+      "sha256": "825b79cd57791c7b0d76a6e050d4c181b824cedce33e1b892d1268323b9b3b71",
+      "threshold": -0.025905132293701172
+    },
+    "F_style_augmented_fit_same_calibration": {
+      "path": "C:\\Users\\sdfg0\\Documents\\Codex\\2026-11-04\\rmw\\outputs\\style_training_v12\\20261122_155730_471528\\F_style_augmented_fit_same_calibration_head.npz",
+      "sha256": "8524b1d90158885e41e3a59e5af59f33dffe1fdc2aea967ee368ad0fe87a3ee7",
+      "threshold": 0.452056884765625
+    }
+  },
+  "evidence_registry_sha256": "a87852dce53cd01986a287b642d34dd8b06096d6ab6f2828a17b6f32ea597cb0",
+  "selection": {
+    "reason": "Explicit Figure1 G-band t(9;22) label, selected before image features or model scores",
+    "previous_model_scoring": "DOI and source identifier not found in current project text inventory",
+    "evaluation_mode": "newly_added_development_case_not_clinical_validation",
+    "other_candidates": "Wan2003 has associated der9 deletion and publisher access failed; complex three-way translocations excluded from this initial classic-t922 addition"
+  },
+  "procedure": [
+    "Inspect original composite and isolate G-band panel",
+    "Review two chr9 and two chr22 crops and masks within each source panel",
+    "Apply the recorded E/F models and thresholds without tuning"
+  ],
+  "training_started": false,
+  "automatic_score": false,
+  "limitations": [
+    "One positive reported patient; no verified pictured negative follow-up control",
+    "Article caption label verified; original figure download and visual identity still pending",
+    "Potential patient duplication across publications and encoder pretraining overlap are unknown",
+    "Individual derivative labels and molecular breakpoint pixels are not assigned",
+    "No threshold tuning, retraining, independent validation claim or deployment"
+  ]
+}

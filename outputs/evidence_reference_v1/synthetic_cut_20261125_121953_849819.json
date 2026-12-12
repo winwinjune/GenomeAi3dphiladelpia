@@ -1,0 +1,14 @@
+{
+ "schema": "evidence_synthetic_cut_v1",
+ "author": "Claude",
+ "recorded_on": "20261125_121953_849819",
+ "source": "TVG train split, learned masks, make_triplet seed 42 (E/F training intervention)",
+ "n_original": 592,
+ "n_cross": 592,
+ "skipped": 0,
+ "chr22_area_ratio_cut": 0.7913669064748201,
+ "youden_j": 0.2635135135135136,
+ "synthetic_sensitivity": 0.48817567567567566,
+ "synthetic_specificity": 0.7753378378378378,
+ "note": "Rule chosen after seeing that chr22 asymmetry separated real panels; the cut VALUE uses TVG only."
+}

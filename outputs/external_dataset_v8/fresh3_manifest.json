@@ -1,0 +1,1263 @@
+{
+ "created": "2026-11-28T15:58:21",
+ "purpose": "THIRD fresh held-out set for the frozen v6 rule (and v3 as reference); never scored by any rule before the lock",
+ "source": "positives: ASH Image Bank + PMC retry (outputs/external_dataset_v8/positive_review.json); normals: PMC re-downloads of caption-normal karyograms (work/collect_normal_retry_v8.py, external_dataset_v8/raw_normal) and strict-caption normals from external_dataset_v7. Every article in any evaluation set, the 112 used cases, the v5 figure bank, or earlier fresh manifests/results skipped.",
+ "rules": "same eligibility as rounds 1-2: human G-banded karyogram, caption-stated label for the shown cell, two chr9 and two chr22, chr9 >= 25 px; cell lines/MSC/iPSC, mosaic, photographed prints, watermarks, lines through chromosomes, inverted display excluded. Normals: clean 46,XX/46,XY or normal-karyotype caption.",
+ "boxing": "round-2 method: hand pair region per chromosome (50 px grid), ph_fresh2_boxes.trim underline rule, scope_ef_screening.split_pair. NEW fallback fixed before any score and applied regardless of label: where a split box visibly cut or merged homologues, both homologue boxes were drawn by hand (round-1 method). box_source records which. Mask overlays then checked by eye; failures excluded.",
+ "mask_method": "work/ph_holdout_masks.py (unchanged)",
+ "limits": [
+  "9 positives / 13 normals: wide confidence intervals",
+  "positives mostly figure-size images from articles and ASH; normals mostly re-downloaded PMC figures",
+  "2 positives and 7 normals lost at mask QC"
+ ],
+ "include": [
+  {
+   "id": "ash60150",
+   "file": "external_dataset_v8/raw/ash60150.jpg",
+   "label": "t922_positive",
+   "caption": "ASH Image Bank 60150 't(9;22) Karyotype' | full karyogram 46,XX,t(9;22)",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     470,
+     215,
+     535,
+     312
+    ],
+    "22": [
+     535,
+     598,
+     595,
+     640
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      473,
+      217,
+      501,
+      300
+     ],
+     [
+      507,
+      220,
+      536,
+      314
+     ]
+    ],
+    "22": [
+     [
+      538,
+      598,
+      565,
+      641
+     ],
+     [
+      566,
+      601,
+      591,
+      628
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "hand"
+   },
+   "sha256": "07639ec8c336c6815522836967da30bf58b8706b3715b0bd033cacd8d4efd0e3"
+  },
+  {
+   "id": "ash61436",
+   "file": "external_dataset_v8/raw/ash61436.jpg",
+   "label": "t922_positive",
+   "caption": "ASH Image Bank 61436 'Philadelphia Chromosome by karyotype' | full karyogram; black circles around 9 and 22 (mask QC)",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     465,
+     350,
+     545,
+     432
+    ],
+    "22": [
+     530,
+     708,
+     585,
+     745
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      468,
+      362,
+      510,
+      422
+     ],
+     [
+      508,
+      354,
+      539,
+      428
+     ]
+    ],
+    "22": [
+     [
+      535,
+      712,
+      559,
+      744
+     ],
+     [
+      560,
+      711,
+      582,
+      734
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "hand"
+   },
+   "sha256": "6401b41ea7f854de6fe5d1cbb69aaf74f2efe15f1396d5861f9619c8580d21eb"
+  },
+  {
+   "id": "ash61785",
+   "file": "external_dataset_v8/raw/ash61785.jpg",
+   "label": "t922_positive",
+   "caption": "ASH Image Bank 61785 | 45,XY,-7,t(9;22); circles around 7, 9, 22 (mask QC)",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     455,
+     345,
+     530,
+     425
+    ],
+    "22": [
+     530,
+     740,
+     590,
+     780
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      463,
+      350,
+      493,
+      417
+     ],
+     [
+      493,
+      347,
+      524,
+      427
+     ]
+    ],
+    "22": [
+     [
+      537,
+      743,
+      564,
+      779
+     ],
+     [
+      562,
+      743,
+      588,
+      769
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "822bf1180bb73c55c5b9684ea3c0a46fdc407c1044708d786aa4b3b549ce45f9"
+  },
+  {
+   "id": "PMC5727626_fig5",
+   "file": "external_dataset_v8/raw/PMC5727626_fig5.jpg",
+   "label": "t922_positive",
+   "caption": "PMC5727626 Fig5 | 46,XX,del(20q),t(9;22)",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     308,
+     166,
+     388,
+     233
+    ],
+    "22": [
+     389,
+     404,
+     438,
+     443
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      311,
+      170,
+      352,
+      226
+     ],
+     [
+      354,
+      164,
+      389,
+      235
+     ]
+    ],
+    "22": [
+     [
+      390,
+      408,
+      415,
+      442
+     ],
+     [
+      419,
+      405,
+      440,
+      430
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "a9437ac7ca78066785e795af10ebf9fbc8247d6b0dd4993979a9c2d270540629"
+  },
+  {
+   "id": "PMC9605905_fig0003",
+   "file": "external_dataset_v8/raw/PMC9605905_fig0003.jpg",
+   "label": "t922_positive",
+   "caption": "PMC9605905 Fig3 | 46,XY,t(9;22)[20]",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     325,
+     176,
+     414,
+     254
+    ],
+    "22": [
+     411,
+     442,
+     476,
+     475
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      328,
+      180,
+      369,
+      246
+     ],
+     [
+      372,
+      179,
+      414,
+      256
+     ]
+    ],
+    "22": [
+     [
+      413,
+      444,
+      443,
+      477
+     ],
+     [
+      448,
+      446,
+      474,
+      471
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "6c717fab85a4051e282641c625ae376f65204f4ac3a8e49a0ac22907183e89d5"
+  },
+  {
+   "id": "PMC13696602_Fig2",
+   "file": "external_dataset_v8/raw/PMC13696602_Fig2.png",
+   "label": "t922_positive",
+   "caption": "PMC13696602 Fig2 | t(9;22) 20/20; panel A only; red boxes around 9 and 22 (mask QC)",
+   "note": "panel A",
+   "pair_regions": {
+    "9": [
+     356,
+     350,
+     422,
+     425
+    ],
+    "22": [
+     414,
+     636,
+     467,
+     672
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      358,
+      356,
+      391,
+      418
+     ],
+     [
+      391,
+      352,
+      421,
+      426
+     ]
+    ],
+    "22": [
+     [
+      415,
+      638,
+      443,
+      674
+     ],
+     [
+      446,
+      641,
+      466,
+      669
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "b0752e2cf50b64493d95cd4a33bb598f5d1a5006d6f3396fccfd35bb462374ad"
+  },
+  {
+   "id": "PMC13528082_Fig3",
+   "file": "external_dataset_v8/raw/PMC13528082_Fig3.png",
+   "label": "t922_positive",
+   "caption": "PMC13528082 Fig3 | 46,XY,t(9;22)[12]/idem,add(5); blurry upscaled",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     705,
+     495,
+     885,
+     705
+    ],
+    "22": [
+     848,
+     1210,
+     970,
+     1298
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      713,
+      517,
+      786,
+      707
+     ],
+     [
+      791,
+      493,
+      886,
+      707
+     ]
+    ],
+    "22": [
+     [
+      853,
+      1214,
+      916,
+      1297
+     ],
+     [
+      913,
+      1220,
+      963,
+      1283
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "51291116c268caac4de39798fb1041494fa72fa37ffe1511dcebeefa0db1da88"
+  },
+  {
+   "id": "PMC8378985_fig7",
+   "file": "external_dataset_v8/raw/PMC8378985_fig7.png",
+   "label": "t922_positive",
+   "caption": "PMC8378985 Fig7 | 47,XY,+8,t(9;22); low contrast",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     275,
+     207,
+     350,
+     318
+    ],
+    "22": [
+     337,
+     541,
+     396,
+     590
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      273,
+      216,
+      307,
+      303
+     ],
+     [
+      310,
+      210,
+      341,
+      320
+     ]
+    ],
+    "22": [
+     [
+      341,
+      546,
+      369,
+      591
+     ],
+     [
+      372,
+      555,
+      394,
+      587
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "20f63b5ae3e6928aad1f988575fee41e4bf8cc647b1a241d6ea6d597af38d6af"
+  },
+  {
+   "id": "PMC13541507_F1",
+   "file": "external_dataset_v8/raw/PMC13541507_F1.png",
+   "label": "t922_positive",
+   "caption": "PMC13541507 Fig1 | t(9;22) CML-CP; panel C only",
+   "note": "panel C",
+   "pair_regions": {
+    "9": [
+     1158,
+     1111,
+     1214,
+     1182
+    ],
+    "22": [
+     1190,
+     1389,
+     1240,
+     1420
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      1160,
+      1123,
+      1186,
+      1182
+     ],
+     [
+      1186,
+      1111,
+      1213,
+      1182
+     ]
+    ],
+    "22": [
+     [
+      1192,
+      1388,
+      1215,
+      1420
+     ],
+     [
+      1214,
+      1396,
+      1236,
+      1420
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "53adbf6bd46c80583e409bbfd6e354fbb7e529f2fc7fe405a8edfe8cc522d52a"
+  },
+  {
+   "id": "PMC8572431_Fig1",
+   "file": "external_dataset_v8/raw_normal/PMC8572431_Fig1.png",
+   "label": "normal",
+   "caption": "Normal karyotype of the fetus. The fetal amniotic fluid sample showed a normal 46, XX karyotype",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     344,
+     199,
+     396,
+     276
+    ],
+    "22": [
+     369,
+     482,
+     414,
+     523
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      349,
+      205,
+      371,
+      274
+     ],
+     [
+      372,
+      201,
+      391,
+      273
+     ]
+    ],
+    "22": [
+     [
+      374,
+      485,
+      393,
+      520
+     ],
+     [
+      394,
+      492,
+      410,
+      521
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "d729219b4c7fa61611cd5d8d8d5d78415f9a59c74f8d5c4ccf8d8a8fa7e66d89"
+  },
+  {
+   "id": "PMC4666177_Fig1",
+   "file": "external_dataset_v8/raw_normal/PMC4666177_Fig1.png",
+   "label": "normal",
+   "caption": "Normal karyotype. Karyogram before cell expansion (bone marrow cells). Karyotype: 46,XY",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     253,
+     144,
+     328,
+     200
+    ],
+    "22": [
+     238,
+     363,
+     297,
+     394
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      256,
+      146,
+      290,
+      200
+     ],
+     [
+      290,
+      150,
+      323,
+      202
+     ]
+    ],
+    "22": [
+     [
+      239,
+      365,
+      265,
+      393
+     ],
+     [
+      265,
+      364,
+      292,
+      393
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "25f6048105ebb28543c806bb6120be04f22ef044391ce5197567700a15ddbf9b"
+  },
+  {
+   "id": "PMC9355451_f1",
+   "file": "external_dataset_v8/raw_normal/PMC9355451_f1.png",
+   "label": "normal",
+   "caption": "Chromosomal analysis by G-band karyotyping, showing chromosomal constitution 46,XX.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     371,
+     168,
+     431,
+     240
+    ],
+    "22": [
+     425,
+     416,
+     477,
+     454
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      373,
+      179,
+      399,
+      238
+     ],
+     [
+      402,
+      171,
+      427,
+      239
+     ]
+    ],
+    "22": [
+     [
+      433,
+      423,
+      451,
+      456
+     ],
+     [
+      455,
+      418,
+      479,
+      453
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "39f0de0b7f5a2ff7fa3b90129a34794e7effe5f09b72d9150d0ca37be190f6b5"
+  },
+  {
+   "id": "PMC9251932_Fig1",
+   "file": "external_dataset_v8/raw_normal/PMC9251932_Fig1.png",
+   "label": "normal",
+   "caption": "The karyotype of 46,XX",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     365,
+     126,
+     419,
+     180
+    ],
+    "22": [
+     420,
+     338,
+     462,
+     368
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      367,
+      131,
+      390,
+      176
+     ],
+     [
+      393,
+      129,
+      417,
+      176
+     ]
+    ],
+    "22": [
+     [
+      422,
+      340,
+      445,
+      367
+     ],
+     [
+      445,
+      341,
+      466,
+      366
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "hand"
+   },
+   "sha256": "258bcf352094e340d450e81fd0501d9403cdf3338b716a52ae74804d71e3154f"
+  },
+  {
+   "id": "PMC9768991_Fig2",
+   "file": "external_dataset_v8/raw_normal/PMC9768991_Fig2.png",
+   "label": "normal",
+   "caption": "The karyotype of 46,XY",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     372,
+     198,
+     429,
+     263
+    ],
+    "22": [
+     415,
+     527,
+     469,
+     560
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      376,
+      202,
+      399,
+      260
+     ],
+     [
+      401,
+      201,
+      425,
+      260
+     ]
+    ],
+    "22": [
+     [
+      420,
+      530,
+      442,
+      557
+     ],
+     [
+      444,
+      529,
+      465,
+      558
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "97e82efb75e196dfb3b0f0bdb247e391ebeb44fca1e910d3bb10a5df508e3b24"
+  },
+  {
+   "id": "PMC9274417_fig1-03000605221109400",
+   "file": "external_dataset_v8/raw_normal/PMC9274417_fig1-03000605221109400.png",
+   "label": "normal",
+   "caption": "The karyotype of 46, XY.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     334,
+     193,
+     384,
+     247
+    ],
+    "22": [
+     370,
+     483,
+     409,
+     511
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      335,
+      194,
+      354,
+      243
+     ],
+     [
+      355,
+      203,
+      376,
+      243
+     ]
+    ],
+    "22": [
+     [
+      373,
+      485,
+      390,
+      511
+     ],
+     [
+      390,
+      484,
+      406,
+      511
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "hand",
+    "22": "split"
+   },
+   "sha256": "c533de8756cd0d570fec90e4d5ec8e887849e48dee99d23303ca7251e866c244"
+  },
+  {
+   "id": "PMC9276221_F2",
+   "file": "external_dataset_v8/raw_normal/PMC9276221_F2.png",
+   "label": "normal",
+   "caption": "The fetal karyotype was 46,XY at the level of 300 to 400 bands.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     365,
+     221,
+     427,
+     298
+    ],
+    "22": [
+     449,
+     507,
+     507,
+     552
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      368,
+      223,
+      393,
+      300
+     ],
+     [
+      398,
+      221,
+      423,
+      291
+     ]
+    ],
+    "22": [
+     [
+      454,
+      520,
+      477,
+      551
+     ],
+     [
+      482,
+      518,
+      503,
+      549
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "891c9d5a32fb04d069cac4a43da2669117fea30ed2c2d051066bb7492ffa2576"
+  },
+  {
+   "id": "PMC4518436_F5",
+   "file": "external_dataset_v8/raw_normal/PMC4518436_F5.png",
+   "label": "normal",
+   "caption": "Karyogram of the male chromosomal complement with no numerical or structural chromosomal anomalies detected (i.e., 46, XY)",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     272,
+     206,
+     347,
+     272
+    ],
+    "22": [
+     344,
+     500,
+     406,
+     540
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      274,
+      218,
+      310,
+      269
+     ],
+     [
+      314,
+      209,
+      344,
+      272
+     ]
+    ],
+    "22": [
+     [
+      347,
+      505,
+      376,
+      540
+     ],
+     [
+      378,
+      504,
+      404,
+      540
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "e0471e117f5d32a38081c32f307379710a05870a3e6f44daf24ed9f12a1847f9"
+  },
+  {
+   "id": "PMC13589965_f0004",
+   "file": "external_dataset_v8/raw_normal/PMC13589965_f0004.png",
+   "label": "normal",
+   "caption": "Karyogram. Chromosomal analysis demonstrated a normal female karyotype.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     750,
+     490,
+     880,
+     680
+    ],
+    "22": [
+     708,
+     1180,
+     812,
+     1278
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      808,
+      586,
+      863,
+      663
+     ],
+     [
+      810,
+      496,
+      862,
+      580
+     ]
+    ],
+    "22": [
+     [
+      718,
+      1212,
+      757,
+      1275
+     ],
+     [
+      759,
+      1188,
+      801,
+      1276
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "5ef4cb42488496eef163b694c6311e4265379dd0beb02f286d81f207576ac480"
+  },
+  {
+   "id": "PMC10289588_F1",
+   "file": "external_dataset_v5/raw/PMC10289588_F1.jpg",
+   "label": "normal",
+   "caption": "Results of karyotyping. Peripheral blood sample was obtained from the patient. White cell culture, colchicine treatment and G-banding was performed following routine procedures. Chromosomal analysis showed a 46, XY normal male karyotype, with no major defects detected.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     371,
+     201,
+     429,
+     258
+    ],
+    "22": [
+     439,
+     537,
+     491,
+     570
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      374,
+      206,
+      399,
+      257
+     ],
+     [
+      400,
+      202,
+      428,
+      256
+     ]
+    ],
+    "22": [
+     [
+      440,
+      538,
+      467,
+      568
+     ],
+     [
+      466,
+      543,
+      490,
+      568
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "hand"
+   },
+   "sha256": "5f2f885737c0d87443b27f117c7b4e1f15c53e2c00c911997801a4d62793feab"
+  },
+  {
+   "id": "PMC8947402_diagnostics-12-00660-f004",
+   "file": "external_dataset_v5/raw/PMC8947402_diagnostics-12-00660-f004.jpg",
+   "label": "normal",
+   "caption": "G-banding karyotyping result showing the pictorial alignment of the 22 pairs of homologous autosomes from one metaphase cell, sequentially numbered from chromosome 1 to 22 by their unique band patterns, and the two sex chromosomes, XX (female) or XY (male). The patient has a 46,XX normal female karyotype.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     339,
+     276,
+     404,
+     374
+    ],
+    "22": [
+     383,
+     575,
+     430,
+     627
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      339,
+      279,
+      367,
+      376
+     ],
+     [
+      365,
+      291,
+      403,
+      376
+     ]
+    ],
+    "22": [
+     [
+      386,
+      583,
+      406,
+      623
+     ],
+     [
+      409,
+      578,
+      429,
+      625
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "a4b63cf1fe589e2b365fb5e9ec15e23719550376de6a0a1434f0999bcc8f567b"
+  },
+  {
+   "id": "PMC8257212_F2",
+   "file": "external_dataset_v7/raw/PMC8257212_F2.jpg",
+   "label": "normal",
+   "caption": "Normal karyotype map of the neonate.",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     320,
+     227,
+     405,
+     312
+    ],
+    "22": [
+     370,
+     532,
+     444,
+     578
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      323,
+      233,
+      363,
+      307
+     ],
+     [
+      364,
+      231,
+      401,
+      306
+     ]
+    ],
+    "22": [
+     [
+      373,
+      537,
+      405,
+      577
+     ],
+     [
+      407,
+      537,
+      440,
+      579
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "f4f1fc41b390170ebdb74322759c573958e3e81defa13c1bd3dc5ba1a72e43b0"
+  },
+  {
+   "id": "PMC3932600_F3",
+   "file": "external_dataset_v7/raw/PMC3932600_F3.jpg",
+   "label": "normal",
+   "caption": "Conventional cytogenetics showing a normal karyotype on GTG banding",
+   "note": null,
+   "pair_regions": {
+    "9": [
+     141,
+     106,
+     175,
+     140
+    ],
+    "22": [
+     169,
+     181,
+     191,
+     198
+    ]
+   },
+   "boxes": {
+    "9": [
+     [
+      144,
+      110,
+      157,
+      139
+     ],
+     [
+      157,
+      110,
+      175,
+      139
+     ]
+    ],
+    "22": [
+     [
+      172,
+      183,
+      182,
+      198
+     ],
+     [
+      181,
+      183,
+      191,
+      198
+     ]
+    ]
+   },
+   "box_source": {
+    "9": "split",
+    "22": "split"
+   },
+   "sha256": "804a5397a0588163217b2c6e7f712e55fd5b84a51c447f2df57e3b2c101f7c05"
+  }
+ ],
+ "exclude": {
+  "PMC12078142_f2": "mask QC: masks fill the boxes (tiny blurry panel)",
+  "PMC13530935_fig002": "mask QC: pale chr9 homologue only partly masked",
+  "PMC13667936_j_bjmg-2026-0007_fig_003": "mask QC: chr9 homologue split, upper part unmasked",
+  "PMC9371556_F2": "mask QC: masks include background up to underline",
+  "PMC6004290_F3": "mask QC: blurry, chr9 mask protrusion",
+  "PMC6454237_j_bjmg-2018-0020_fig_002": "mask QC: blocky chr22 mask",
+  "PMC12245214_F2": "mask QC: chr9 lower parts unmasked",
+  "PMC6330521_IJMS-44-65-g001.tif": "mask QC: chr22 masks include dark bars",
+  "PMC10829263_Fig2": "mask QC: masks fail on stripe-patterned chromosomes",
+  "PMC9353512_f1-ETM-24-3-11511": "centromere dashed lines drawn through chromosomes (round-2 rule)",
+  "PMC7152583_Fig3": "watermark over karyogram",
+  "PMC8130261_Fig6": "red centromere lines through chromosomes",
+  "PMC6434260_f4-etm-0-0-7318": "grey speckled photocopy background",
+  "PMC12110714_cimb-47-00349-f002": "chr9 < 25 px (family composite panel)"
+ }
+}

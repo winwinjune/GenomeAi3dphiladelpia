@@ -1,0 +1,128 @@
+"""Collect open-access karyotype figures with an explicit t(9;22) or normal label (Claude, 2026-11-27).
+
+Official Europe PMC REST API only (search + fullTextXML), ~1 request/s. Labels come from the figure caption text.
+Writes outputs/external_dataset_v2/{raw/<pmcid>_<fig>.<ext>, candidates.json}. Already-downloaded files are skipped.
+Research evaluation only; images are not redistributed. Nothing here is used to tune models.
+
+    python collect_karyotype_figures_v2.py
+"""
+import hashlib
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT/"outputs/external_dataset_v2"
+API = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
+UA = {"User-Agent": "research-client"}
+QUERIES = {
+    "positive": 'FIG:"t(9;22)" AND FIG:karyotyp* AND OPEN_ACCESS:Y',
+    "normal": '(FIG:"normal karyotype") AND (FIG:"46,XY" OR FIG:"46,XX" OR FIG:"46, XY" OR FIG:"46, XX") AND OPEN_ACCESS:Y',
+}
+DEV_SHA_DIRS = [ROOT/"outputs/external_validation_v1/raw"]
+
+
+def get(url, binary=False, tries=3):
+    for k in range(tries):
+        try:
+            time.sleep(1.0)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                data = r.read()
+            return data if binary else data.decode("utf-8", "ignore")
+        except Exception as error:   # transient network errors: retry, then give up on this item
+            if k == tries-1:
+                print("  failed:", url, repr(error)[:80])
+                return None
+            time.sleep(3*(k+1))
+
+
+def search(query):
+    ids, cursor = [], "*"
+    while True:
+        d = json.loads(get(API+"search?format=json&pageSize=100&resultType=lite&cursorMark="+urllib.parse.quote(cursor)
+                           +"&query="+urllib.parse.quote(query)))
+        ids += [r["pmcid"] for r in d["resultList"]["result"] if r.get("pmcid")]
+        if d.get("nextCursorMark") in (None, cursor) or not d["resultList"]["result"]:
+            return list(dict.fromkeys(ids))
+        cursor = d["nextCursorMark"]
+
+
+def text(e):
+    return re.sub(r"\s+", " ", "".join(e.itertext())).strip() if e is not None else ""
+
+
+def classify(caption):
+    c = caption.lower()
+    karyo = ("karyotyp" in c or "karyogram" in c)
+    banded = bool(re.search(r"\bg[- ]?band|gtg|giemsa|banding", c))
+    t922 = bool(re.search(r"t\s*\(\s*9\s*;\s*22\s*\)", c))
+    normal = "normal" in c and bool(re.search(r"46\s*,\s*x[xy]\b(?!\s*,)", c)) and not t922
+    excluded = [w for w in ("fish", "sky", "m-fish", "r-band", "q-band", "ideogram", "schematic") if w in c]
+    return dict(karyotype=karyo, banded=banded, t922=t922, normal=normal, other_methods=excluded)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT/"raw").mkdir(exist_ok=True)
+    known = {hashlib.sha256(p.read_bytes()).hexdigest() for d in DEV_SHA_DIRS if d.exists() for p in d.iterdir()}
+    out_file = OUT/"candidates.json"
+    rows = json.loads(out_file.read_text(encoding="utf8")) if out_file.exists() else []
+    rows = [r for r in rows if r["status"] != "image_not_available"]   # retry failed downloads
+    done = {(r["pmcid"], r["fig_id"]) for r in rows}
+    for kind, query in QUERIES.items():
+        ids = search(query)
+        print(kind, len(ids), "articles")
+        for n, pmcid in enumerate(ids, 1):
+            xml = get(f"{API}{pmcid}/fullTextXML")
+            if not xml:
+                continue
+            try:
+                tree = ET.fromstring(xml)
+            except ET.ParseError:
+                continue
+            lic = text(tree.find(".//license")) or (tree.find(".//license").get("{http://www.w3.org/1999/xlink}href")
+                                                     if tree.find(".//license") is not None else "")
+            title = text(tree.find(".//article-title"))
+            for fig in tree.iter("fig"):
+                fid = fig.get("id") or "fig"
+                if (pmcid, fid) in done:
+                    continue
+                cap = text(fig.find("caption"))
+                tags = classify(cap)
+                want = tags["karyotype"] and (tags["t922"] if kind == "positive" else tags["normal"])
+                g = fig.find(".//graphic")
+                href = g.get("{http://www.w3.org/1999/xlink}href") if g is not None else None
+                row = dict(kind=kind, pmcid=pmcid, fig_id=fid, title=title[:200], license=lic[:300],
+                           caption=cap[:1500], tags=tags, graphic=href, file=None, sha256=None, status="not_wanted")
+                if want and href:
+                    name = re.sub(r"[^A-Za-z0-9_.-]", "_", f"{pmcid}_{fid}")
+                    stem = re.sub(r"\.(jpe?g|png|gif|tiff?)$", "", href, flags=re.I)
+                    for ext in ("jpg", "png", "gif"):
+                        data = get(f"https://pmc.ncbi.nlm.nih.gov/articles/instance/{pmcid[3:]}/bin/{stem}.{ext}", binary=True)
+                        if data and data[:4] in (b"\xff\xd8\xff\xe0", b"\xff\xd8\xff\xe1", b"\x89PNG", b"GIF8") or (data and data[:3] == b"\xff\xd8\xff"):
+                            sha = hashlib.sha256(data).hexdigest()
+                            if sha in known:
+                                row["status"] = "already_used_in_development"
+                                break
+                            path = OUT/"raw"/f"{name}.{ext}"
+                            path.write_bytes(data)
+                            row.update(file=str(path.relative_to(OUT)), sha256=sha, status="downloaded")
+                            break
+                    else:
+                        row["status"] = "image_not_available"
+                rows.append(row)
+            if n % 10 == 0:
+                out_file.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf8")
+                print(f"  {kind} {n}/{len(ids)} articles, {sum(r['status'] == 'downloaded' for r in rows)} images")
+    out_file.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf8")
+    for kind in QUERIES:
+        sub = [r for r in rows if r["kind"] == kind]
+        print(kind, {s: sum(r["status"] == s for r in sub) for s in {r["status"] for r in sub}})
+
+
+if __name__ == "__main__":
+    main()

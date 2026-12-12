@@ -1,0 +1,61 @@
+{
+  "model": {
+    "feature_method": "paired_axis_length_band_rank_v1",
+    "mean": [
+      0.468907133878064,
+      0.5377514142049024
+    ],
+    "scale": [
+      0.19391950199474023,
+      0.2154302334318327
+    ],
+    "weights": [
+      -0.15856627983956692,
+      0.1881211740002282
+    ],
+    "bias": -0.032720146693610314,
+    "threshold": 0.23392392180225138
+  },
+  "evaluation": {
+    "held_out_positive": [
+      {
+        "case": "T922_CML",
+        "score": -0.10152235449412039,
+        "threshold": 0.22615264881612296,
+        "suspect": false
+      },
+      {
+        "case": "CELL_Atlas_CML",
+        "score": -0.15504688359900073,
+        "threshold": 0.20229805031575024,
+        "suspect": false
+      },
+      {
+        "case": "CELL_Atlas_ALL",
+        "score": 0.013525914798556457,
+        "threshold": 0.20229805031575024,
+        "suspect": false
+      },
+      {
+        "case": "Mroczkowska_2022_patient",
+        "score": 0.036869994167760024,
+        "threshold": 0.2286267440181555,
+        "suspect": false
+      },
+      {
+        "case": "Vinhas_2018_patient",
+        "score": -2.8863407828035914,
+        "threshold": 0.8510375897728546,
+        "suspect": false
+      },
+      {
+        "case": "Wellcome",
+        "score": 0.01938121852499876,
+        "threshold": 0.20206326847157008,
+        "suspect": false
+      }
+    ],
+    "normal_test_flags": 6,
+    "normal_test_count": 37
+  }
+}
