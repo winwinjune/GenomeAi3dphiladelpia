@@ -48,3 +48,27 @@
 - 실행 결과, 캐시
 
 학습에 쓴 공개 데이터: TVG 중기세포 데이터셋(CC BY-SA 4.0)과, 이 데이터의 정상 사진을 잘라 붙여 만든 가상 t(9;22) 사진.
+
+## 현재 버전 / 구버전 분류 (2026-12-12)
+
+파일은 지우지 않고 그대로 두었다. 경로를 바꾸면 코드끼리 서로 불러 쓰는 부분이 깨지므로 위치도 옮기지 않았다.
+현재 버전은 2026-12-02에 동결한 사이트, 판정 모델 v6, 중기세포 검출기 v5다.
+
+### 현재 버전 (지금 돌아가는 사이트와 v6)
+- **사이트 (서버·화면·3D)** (15): `serve_philadelphia_screening.py`, `scope_site_api.py`, `launch_scope.py`, `start_scope_public.ps1`, `scope_upload_panel.html`, `screening_page.template.html`, `scope_theme_future.css`, `screening_3d_focus.css`, `scope_karyogram_3d.html`, `philadelphia_uploaded_exchange.html`, `build_chromosome_meshes.py`, `scope_evidence_v1.py`, `scope_inspect_v1.py`, `mask_annotation.html`, `mask_annotation_store.py`
+- **판정 모델 v6 (학습·잠금·시험)** (10): `scope_ph_v6.py`, `ph_synth_v1.py`, `ph_data_v1.py`, `ph_train_v1.py`, `ph_eval_v1.py`, `ph_ft_dev.py`, `ph_v6_finalize.py`, `ph_holdout_masks.py`, `ph_fresh2_boxes.py`, `ph_fresh3_eval.py`
+- **위치 찾기 (핵형도 자동 찾기·중기세포 검출기 v5)** (11): `scope_ef_screening.py`, `karyogram_detect_v1.py`, `karyo_label_ocr.py`, `karyo_detect_eval.py`, `figure_layout_v1.py`, `detect_tvg_9_22.py`, `train_tvg_detector_v5.py`, `tvg_full_detector_set.py`, `tvg_synth_metaphase.py`, `tvg_detector_eval.py`, `metaphase_pick_tune.py`
+- **중기세포 판정 (탐색 단계)** (3): `ph_metaphase_pieces.py`, `ph_metaphase_boxfix.py`, `ph_metaphase_eval.py`
+- **시험** (2): `test_scope_site_api.py`, `test_scope_ef_screening.py`
+- **기록·발표** (3): `README.md`, `figures/`, `locks/`
+
+### 현재 버전이 의존하는 이전 모듈
+- **현재 코드가 불러 쓰는 이전 단계 모듈 (지우면 현재 버전이 안 돌아감)** (19): `scope_ph_v3.py`, `ph_v3_dev.py`, `ph_v4_dev.py`, `compare_segmented_translocation_v3.py`, `audit_synthetic_masks_v2.py`, `audit_reference_misses_v7.py`, `review_reference_masks_v8.py`, `canvas_scale_probe_v31.py`, `input_quality_v29.py`, `framing_views_v35.py`, `evaluate_normal37_v3.py`, `synthetic_pair_v2.py`, `synthetic_translocation.py`, `train_synthetic_pair_v2.py`, `train_box_mask_v1.py`, `evaluate_box_mask_v1.py`, `train_tvg_detector.py`, `train_tvg_detector_t922.py`, `export_tvg_9_22_boxes.py`
+
+### 구버전·실험 (현재 실행에는 필요 없음, 개발 기록으로 보관)
+- **이전 판정 버전(v1~v5) 시험·개발** (7): `ph_holdout_eval_v1.py`, `ph_fresh_eval_v3.py`, `ph_fresh_normals_v3.py`, `ph_fresh_pos_eval_v3.py`, `ph_fresh2_eval_v3.py`, `ph_v5_dev.py`, `ph_figbank_v1.py`
+- **옛 E/F 모델 실험 (v4~v35, 지금은 보조 지표)** (29): `train_invariant_controls_v6.py`, `train_style_controls_v12.py`, `train_framing_controls_v35.py`, `evaluate_framing_v35.py`, `validation_framing_probe_v32.py`, `style_response_v30.py`, `probe_image_style_v11.py`, `probe_length_band_v5.py`, `propose_neighbor_masks_v3.py`, `preview_feature_neighbors_v10.py`, `compare_reference_features_v9.py`, `inspect_chroma_samples_v16.py`, `inspect_source_control_v14.py`, `acquire_source_control_v13.py`, `normal_control_masks_v15.py`, `expand_normal_controls_v4.py`, `paper_evidence_v17.py`, `preview_paper_pairs_v18.py`, `paper_pair_masks_v19.py`, `next_paper_case_v20.py`, `next_paper_case_v23.py`, `preview_massimino_v21.py`, `massimino_masks_v22.py`, `preview_ai_case_v24.py`, `ai_case_masks_v25.py`, `aggregate_real_evidence_v26.py`, `review_remaining_references_v27.py`, `external_validation_v1.py`, `score_cell_atlas_v2.py`
+- **공개 논문 그림 수집 (v6 학습·시험 자료를 모을 때 쓴 도구, 한 번만 실행)** (12): `collect_karyotype_figures_v2.py`, `collect_karyotype_figures_v3.py`, `collect_karyotype_figures_v4.py`, `collect_karyotype_figures_v5.py`, `collect_karyotype_figures_v6.py`, `collect_karyotype_normals_v2.py`, `collect_normal_retry_v8.py`, `collect_positive_retry_v8.py`, `collect_v9_common.py`, `collect_v9_jstage.py`, `collect_v9_wikimedia.py`, `published_case_sources.json`
+- **옛 화면·없앤 기능 (현재 사이트로 대체)** (8): `philadelphia_upload_panel.html`, `philadelphia_upload_panel_check.js`, `philadelphia_exchange_panel.html`, `3d_index.template.html`, `chromosome_viewer.js`, `sites/`, `build_wellcome_review.py`, `verify-wellcome-review.cjs`
+- **초기 선별 실험·예시 자료** (8): `evaluate_philadelphia_gate.py`, `fit_philadelphia_translocation.py`, `philadelphia_gate_readme.md`, `tvg_detector_readme.md`, `tvg-example-pairs.json`, `tvg-unpacked-example-pairs.json`, `t922_boxes.json`, `prepare_chromosome_code.py`
+- **프로젝트 초기 파일 (2026-10~11, 최종 버전과 무관)**: `01_check_tvg_data.ipynb`, `02_philadelphia_analysis.ipynb`, `Untitled.ipynb`, `chromosome_disease_reference_v1.py`, `chromosome_stage1_data/`, `tvg_stage2/`, `upload_test.txt`, `.gitkeep`
